@@ -5,6 +5,7 @@ part 'sp_fdc_portion_dto.g.dart';
 
 @JsonSerializable()
 class SpFdcPortionDTO {
+  @JsonKey(name: SPConst.fdcPortionsAmount)
   final double? amount;
   @JsonKey(name: SPConst.fdcPortionsMeasureUnitId)
   final int? measureUnitId;
