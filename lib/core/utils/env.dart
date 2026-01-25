@@ -12,4 +12,6 @@ abstract class Env {
   static final String supabaseProjectUrl = _Env.supabaseProjectUrl;
   @EnviedField(varName: 'SUPABASE_PROJECT_ANON_KEY', obfuscate: true)
   static final String supabaseProjectAnonKey = _Env.supabaseProjectAnonKey;
+  @EnviedField(varName: 'GOOGLE_AI_API_KEY', obfuscate: true)
+  static final String googleAiApiKey = _Env.googleAiApiKey;
 }

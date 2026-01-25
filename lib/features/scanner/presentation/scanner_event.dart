@@ -16,3 +16,12 @@ class ScannerLoadProductEvent extends ScannerEvent {
   @override
   List<Object?> get props => [barcode];
 }
+
+class ScannerDetectFoodFromImageEvent extends ScannerEvent {
+  final String imagePath;
+
+  const ScannerDetectFoodFromImageEvent({required this.imagePath});
+
+  @override
+  List<Object?> get props => [imagePath];
+}

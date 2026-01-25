@@ -14,7 +14,7 @@ class SPConst {
   static const fdcFoodDescriptionDe = 'description_de';
 
   static const fdcPortionsMeasureUnitId = 'measure_unit_id';
-  static const fdcPortionsAmount = 'measure_unit_id';
+  static const fdcPortionsAmount = 'amount';
   static const fdcPortionsGramWeight = 'gram_weight';
 
   static const fdcNutrientId = 'nutrient_id';

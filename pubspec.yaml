@@ -3,7 +3,7 @@ description: Open-Source Calories & Activity Tracker
 
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
-publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+publish_to: "none" # Remove this line if you wish to publish to pub.dev
 
 # The following defines the version and build number for your application.
 # A version number is three numbers separated by dots, like 1.2.43
@@ -18,7 +18,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 version: 1.0.0+41
 
 environment:
-  sdk: '>=3.0.0 <4.0.0'
+  sdk: ">=3.0.0 <4.0.0"
 
 # Dependencies specify other packages that your package needs in order to work.
 # To automatically upgrade your package dependencies to the latest versions
@@ -31,7 +31,6 @@ dependencies:
     sdk: flutter
   flutter_localizations:
     sdk: flutter
-
 
   collection: ^1.19.0
   intl: ^0.19.0
@@ -72,6 +71,10 @@ dependencies:
 
   supabase_flutter: ^2.8.2
 
+  # Gemini AI for food detection
+  flutter_gemini: ^2.0.5
+  image_picker: ^1.1.2
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -85,7 +88,6 @@ dev_dependencies:
   mockito: ^5.4.5
 
 flutter:
-
   uses-material-design: true
 
   assets:
@@ -98,36 +100,36 @@ flutter:
   fonts:
     - family: CustomIcons
       fonts:
-      - asset: fonts/CustomIcons.ttf
+        - asset: fonts/CustomIcons.ttf
     - family: Poppins
       fonts:
-      - asset: fonts/Poppins-Black.ttf
-      - asset: fonts/Poppins-BlackItalic.ttf
-        style: italic
-      - asset: fonts/Poppins-Bold.ttf
-      - asset: fonts/Poppins-BoldItalic.ttf
-        style: italic
-      - asset: fonts/Poppins-ExtraBold.ttf
-      - asset: fonts/Poppins-ExtraBoldItalic.ttf
-        style: italic
-      - asset: fonts/Poppins-ExtraLight.ttf
-      - asset: fonts/Poppins-ExtraLightItalic.ttf
-        style: italic
-      - asset: fonts/Poppins-Italic.ttf
-        style: italic
-      - asset: fonts/Poppins-Light.ttf
-      - asset: fonts/Poppins-LightItalic.ttf
-        style: italic
-      - asset: fonts/Poppins-Medium.ttf
-      - asset: fonts/Poppins-MediumItalic.ttf
-        style: italic
-      - asset: fonts/Poppins-Regular.ttf
-      - asset: fonts/Poppins-SemiBold.ttf
-      - asset: fonts/Poppins-SemiBoldItalic.ttf
-        style: italic
-      - asset: fonts/Poppins-Thin.ttf
-      - asset: fonts/Poppins-ThinItalic.ttf
-        style: italic
+        - asset: fonts/Poppins-Black.ttf
+        - asset: fonts/Poppins-BlackItalic.ttf
+          style: italic
+        - asset: fonts/Poppins-Bold.ttf
+        - asset: fonts/Poppins-BoldItalic.ttf
+          style: italic
+        - asset: fonts/Poppins-ExtraBold.ttf
+        - asset: fonts/Poppins-ExtraBoldItalic.ttf
+          style: italic
+        - asset: fonts/Poppins-ExtraLight.ttf
+        - asset: fonts/Poppins-ExtraLightItalic.ttf
+          style: italic
+        - asset: fonts/Poppins-Italic.ttf
+          style: italic
+        - asset: fonts/Poppins-Light.ttf
+        - asset: fonts/Poppins-LightItalic.ttf
+          style: italic
+        - asset: fonts/Poppins-Medium.ttf
+        - asset: fonts/Poppins-MediumItalic.ttf
+          style: italic
+        - asset: fonts/Poppins-Regular.ttf
+        - asset: fonts/Poppins-SemiBold.ttf
+        - asset: fonts/Poppins-SemiBoldItalic.ttf
+          style: italic
+        - asset: fonts/Poppins-Thin.ttf
+        - asset: fonts/Poppins-ThinItalic.ttf
+          style: italic
 
 flutter_intl:
   enabled: true
