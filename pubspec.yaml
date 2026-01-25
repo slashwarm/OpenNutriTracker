@@ -69,9 +69,6 @@ dependencies:
 
   sentry_flutter: ^9.10.0
 
-  postgres: ^3.0.0
-
-  # Gemini AI for food detection
   flutter_gemini: ^3.0.0
   image_picker: ^1.1.2
 
