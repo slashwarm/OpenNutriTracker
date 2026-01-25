@@ -42,6 +42,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Özel Yemek Öğesi"),
         "additionalInfoLabelFDC": MessageLookupByLibrary.simpleMessage(
             "Daha Fazla Bilgi\nFoodData Central\'da"),
+        "additionalInfoLabelGemini": MessageLookupByLibrary.simpleMessage(
+            "Gemini AI tarafından\ntespit edildi"),
         "additionalInfoLabelOFF": MessageLookupByLibrary.simpleMessage(
             "Daha Fazla Bilgi\nOpenFoodFacts\'te"),
         "additionalInfoLabelUnknown":
@@ -79,6 +81,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Tıp Enstitüsü Denklemi"),
         "calculationsTDEELabel":
             MessageLookupByLibrary.simpleMessage("TDEE denklemi"),
+        "camera": MessageLookupByLibrary.simpleMessage("Kamera"),
         "carbohydrateLabel":
             MessageLookupByLibrary.simpleMessage("karbonhidrat"),
         "carbsLabel": MessageLookupByLibrary.simpleMessage("karbonhidrat"),
@@ -147,6 +150,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "fiberLabel": MessageLookupByLibrary.simpleMessage("lif"),
         "flOzUnit": MessageLookupByLibrary.simpleMessage("fl.oz"),
         "ftLabel": MessageLookupByLibrary.simpleMessage("ft"),
+        "gallery": MessageLookupByLibrary.simpleMessage("Galeri"),
         "genderFemaleLabel": MessageLookupByLibrary.simpleMessage("♀ kadın"),
         "genderLabel": MessageLookupByLibrary.simpleMessage("Cinsiyet"),
         "genderMaleLabel": MessageLookupByLibrary.simpleMessage("♂ erkek"),

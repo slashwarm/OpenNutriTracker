@@ -53,9 +53,3 @@ CREATE TABLE IF NOT EXISTS public.fdc_nutrient_types (
 );
 
 CREATE INDEX IF NOT EXISTS idx_fdc_nutrient_types_id ON public.fdc_nutrient_types(id);
-
--- 3. Optimization Tip
--- After seeding data, you should run:
--- ANALYZE fdc_food;
--- ANALYZE fdc_nutrients;
--- ANALYZE fdc_portions;

@@ -43,6 +43,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Benutzerdefinierte Mahlzeit"),
         "additionalInfoLabelFDC": MessageLookupByLibrary.simpleMessage(
             "Weitere Informationen unter\nFoodData Central"),
+        "additionalInfoLabelGemini":
+            MessageLookupByLibrary.simpleMessage("Erkannt von\nGemini AI"),
         "additionalInfoLabelOFF": MessageLookupByLibrary.simpleMessage(
             "Weitere Informationen unter\nOpenFoodFacts"),
         "additionalInfoLabelUnknown":
@@ -80,6 +82,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "Institute of Medicine Gleichung"),
         "calculationsTDEELabel":
             MessageLookupByLibrary.simpleMessage("TDEE-Gleichung"),
+        "camera": MessageLookupByLibrary.simpleMessage("Kamera"),
         "carbohydrateLabel":
             MessageLookupByLibrary.simpleMessage("Kohlenhydrate"),
         "carbsLabel": MessageLookupByLibrary.simpleMessage("Kohlenhydrate"),
@@ -149,6 +152,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "fatLabel": MessageLookupByLibrary.simpleMessage("Fett"),
         "fiberLabel": MessageLookupByLibrary.simpleMessage("Ballaststoffe"),
         "flOzUnit": MessageLookupByLibrary.simpleMessage("fl.oz"),
+        "gallery": MessageLookupByLibrary.simpleMessage("Galerie"),
         "genderFemaleLabel": MessageLookupByLibrary.simpleMessage("♀ weiblich"),
         "genderLabel": MessageLookupByLibrary.simpleMessage("Geschlecht"),
         "genderMaleLabel": MessageLookupByLibrary.simpleMessage("♂ männlich"),
