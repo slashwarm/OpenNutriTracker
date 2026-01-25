@@ -7,6 +7,7 @@ import 'package:opennutritracker/core/utils/supported_language.dart';
 import 'package:opennutritracker/features/add_meal/data/dto/fdc/fdc_const.dart';
 import 'package:opennutritracker/features/add_meal/data/dto/fdc_sp/sp_fdc_food_dto.dart';
 import 'package:opennutritracker/features/add_meal/data/dto/off/off_product_dto.dart';
+import 'package:opennutritracker/features/add_meal/data/data_sources/gemini_data_source.dart';
 import 'package:opennutritracker/features/add_meal/domain/entity/meal_nutriments_entity.dart';
 
 class MealEntity extends Equatable {
@@ -126,24 +127,24 @@ class MealEntity extends Equatable {
         source: MealSourceEntity.fdc);
   }
 
-  factory MealEntity.fromGeminiResponse(dynamic geminiResponse) {
+  factory MealEntity.fromFoodAnalysis(FoodAnalysis analysis) {
     return MealEntity(
         code: IdGenerator.getUniqueID(),
-        name: geminiResponse.name,
+        name: analysis.name,
         brands: null,
         thumbnailImageUrl: null,
         mainImageUrl: null,
         url: null,
-        mealQuantity: '100',
+        mealQuantity: analysis.weightGrams.toStringAsFixed(0),
         mealUnit: 'g',
-        servingQuantity: 100,
+        servingQuantity: analysis.weightGrams,
         servingUnit: 'g',
-        servingSize: '100g',
+        servingSize: '${analysis.weightGrams.toStringAsFixed(0)}g',
         nutriments: MealNutrimentsEntity(
-          energyKcal100: geminiResponse.calories,
-          carbohydrates100: geminiResponse.carbs,
-          fat100: geminiResponse.fat,
-          proteins100: geminiResponse.protein,
+          energyKcal100: analysis.calories,
+          carbohydrates100: analysis.carbs,
+          fat100: analysis.fat,
+          proteins100: analysis.protein,
           sugars100: null,
           saturatedFat100: null,
           fiber100: null,

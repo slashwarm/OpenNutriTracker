@@ -43,6 +43,11 @@ class ProductsRepository {
     final geminiResponse =
         await _geminiDataSource.detectFoodAndNutrients(imageFile);
 
-    return MealEntity.fromGeminiResponse(geminiResponse);
+    if (geminiResponse == null) {
+      throw Exception(
+          'Food detection failed or could not identify the food in the image.');
+    }
+
+    return MealEntity.fromFoodAnalysis(geminiResponse);
   }
 }
