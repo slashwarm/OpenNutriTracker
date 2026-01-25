@@ -1,4 +1,7 @@
+import 'dart:io';
+
 import 'package:opennutritracker/features/add_meal/data/data_sources/fdc_data_source.dart';
+import 'package:opennutritracker/features/add_meal/data/data_sources/gemini_data_source.dart';
 import 'package:opennutritracker/features/add_meal/data/data_sources/off_data_source.dart';
 import 'package:opennutritracker/features/add_meal/data/data_sources/sp_fdc_data_source.dart';
 import 'package:opennutritracker/features/add_meal/domain/entity/meal_entity.dart';
@@ -7,9 +10,10 @@ class ProductsRepository {
   final OFFDataSource _offDataSource;
   final FDCDataSource _fdcDataSource;
   final SpFdcDataSource _spBackendDataSource;
+  final GeminiDataSource _geminiDataSource;
 
-  ProductsRepository(
-      this._offDataSource, this._fdcDataSource, this._spBackendDataSource);
+  ProductsRepository(this._offDataSource, this._fdcDataSource,
+      this._spBackendDataSource, this._geminiDataSource);
 
   Future<List<MealEntity>> getOFFProductsByString(String searchString) async {
     final offWordResponse =
@@ -45,5 +49,12 @@ class ProductsRepository {
     final productResponse = await _offDataSource.fetchBarcodeResults(barcode);
 
     return MealEntity.fromOFFProduct(productResponse.product);
+  }
+
+  Future<MealEntity> detectFoodFromImage(File imageFile) async {
+    final geminiResponse =
+        await _geminiDataSource.detectFoodAndNutrients(imageFile);
+
+    return MealEntity.fromGeminiResponse(geminiResponse);
   }
 }

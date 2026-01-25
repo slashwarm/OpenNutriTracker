@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:logging/logging.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:opennutritracker/core/domain/entity/intake_type_entity.dart';
@@ -105,6 +106,10 @@ class _ScannerScreenState extends State<ScannerScreen> {
             icon: const Icon(Icons.flip_camera_android_outlined),
             onPressed: () => cameraController.switchCamera(),
           ),
+          IconButton(
+            icon: const Icon(Icons.photo_camera_outlined),
+            onPressed: _onImageCapturePressed,
+          ),
         ],
       ),
       body: MobileScanner(
@@ -125,6 +130,40 @@ class _ScannerScreenState extends State<ScannerScreen> {
             }
           }),
     );
+  }
+
+  void _onImageCapturePressed() async {
+    final ImagePicker picker = ImagePicker();
+
+    final ImageSource? source = await showModalBottomSheet<ImageSource>(
+      context: context,
+      builder: (BuildContext context) {
+        return SafeArea(
+          child: Wrap(
+            children: [
+              ListTile(
+                leading: const Icon(Icons.photo_camera),
+                title: Text(S.of(context).camera ?? 'Camera'),
+                onTap: () => Navigator.pop(context, ImageSource.camera),
+              ),
+              ListTile(
+                leading: const Icon(Icons.photo_library),
+                title: Text(S.of(context).gallery ?? 'Gallery'),
+                onTap: () => Navigator.pop(context, ImageSource.gallery),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+
+    if (source != null) {
+      final XFile? image = await picker.pickImage(source: source);
+      if (image != null && mounted) {
+        _scannerBloc
+            .add(ScannerDetectFoodFromImageEvent(imagePath: image.path));
+      }
+    }
   }
 
   void _onRefreshButtonPressed() {

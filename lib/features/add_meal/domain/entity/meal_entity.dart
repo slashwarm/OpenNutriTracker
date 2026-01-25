@@ -145,6 +145,31 @@ class MealEntity extends Equatable {
         source: MealSourceEntity.fdc);
   }
 
+  factory MealEntity.fromGeminiResponse(dynamic geminiResponse) {
+    return MealEntity(
+        code: IdGenerator.getUniqueID(),
+        name: geminiResponse.name,
+        brands: null,
+        thumbnailImageUrl: null,
+        mainImageUrl: null,
+        url: null,
+        mealQuantity: '100',
+        mealUnit: 'g',
+        servingQuantity: 100,
+        servingUnit: 'g',
+        servingSize: '100g',
+        nutriments: MealNutrimentsEntity(
+          energyKcal100: geminiResponse.calories,
+          carbohydrates100: geminiResponse.carbs,
+          fat100: geminiResponse.fat,
+          proteins100: geminiResponse.protein,
+          sugars100: null,
+          saturatedFat100: null,
+          fiber100: null,
+        ),
+        source: MealSourceEntity.gemini);
+  }
+
   /// Value returned from OFF can either be String, int or double.
   /// Try casting it to a double value for calculation
   static double? _tryQuantityCast(dynamic value) {
@@ -187,7 +212,8 @@ enum MealSourceEntity {
   unknown,
   custom,
   off,
-  fdc;
+  fdc,
+  gemini;
 
   factory MealSourceEntity.fromMealSourceDBO(MealSourceDBO mealSourceDBO) {
     MealSourceEntity mealSourceEntity;
