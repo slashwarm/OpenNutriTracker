@@ -13,11 +13,13 @@ class GeminiDataSource {
       throw Exception('Image file not found: ${imageFile.path}');
     }
 
-    final response = await Gemini.instance.textAndImage(
-      text: 'Analyze this image and identify the food. '
-          'Estimate its calories, protein, carbs, and fat per 100g or 100ml. '
-          'Return JSON in this exact format: {"name": "food name", "calories": 100, "protein": 10, "carbs": 20, "fat": 5}',
-      images: [imageFile.readAsBytesSync()],
+    final response = await Gemini.instance.prompt(
+      parts: [
+        Part.text('Analyze this image and identify the food. '
+            'Estimate its calories, protein, carbs, and fat per 100g or 100ml. '
+            'Return JSON in this exact format: {"name": "food name", "calories": 100, "protein": 10, "carbs": 20, "fat": 5}'),
+        Part.bytes(imageFile.readAsBytesSync()),
+      ],
     );
 
     final output = response?.output;

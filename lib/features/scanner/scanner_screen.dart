@@ -143,12 +143,12 @@ class _ScannerScreenState extends State<ScannerScreen> {
             children: [
               ListTile(
                 leading: const Icon(Icons.photo_camera),
-                title: Text(S.of(context).camera ?? 'Camera'),
+                title: Text(S.of(context).camera),
                 onTap: () => Navigator.pop(context, ImageSource.camera),
               ),
               ListTile(
                 leading: const Icon(Icons.photo_library),
-                title: Text(S.of(context).gallery ?? 'Gallery'),
+                title: Text(S.of(context).gallery),
                 onTap: () => Navigator.pop(context, ImageSource.gallery),
               ),
             ],

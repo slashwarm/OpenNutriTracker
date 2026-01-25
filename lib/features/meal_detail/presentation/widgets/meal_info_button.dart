@@ -41,6 +41,9 @@ class MealInfoButton extends StatelessWidget {
       case MealSourceEntity.fdc:
         siteUrl = url ?? FDCConst.fdcWebsiteUrl;
         break;
+      case MealSourceEntity.gemini:
+        siteUrl = "";
+        break;
     }
     return siteUrl;
   }
@@ -59,6 +62,10 @@ class MealInfoButton extends StatelessWidget {
         break;
       case MealSourceEntity.fdc:
         infoLabel = S.of(context).additionalInfoLabelFDC;
+        break;
+      case MealSourceEntity.gemini:
+        infoLabel = S.of(context).additionalInfoLabelGemini;
+        break;
     }
     return infoLabel;
   }

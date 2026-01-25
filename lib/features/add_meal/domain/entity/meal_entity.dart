@@ -230,6 +230,9 @@ enum MealSourceEntity {
       case MealSourceDBO.fdc:
         mealSourceEntity = MealSourceEntity.fdc;
         break;
+      case MealSourceDBO.gemini:
+        mealSourceEntity = MealSourceEntity.gemini;
+        break;
     }
     return mealSourceEntity;
   }
