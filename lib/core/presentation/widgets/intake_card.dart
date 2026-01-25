@@ -28,6 +28,7 @@ class IntakeCard extends StatelessWidget {
           width: 120,
           height: 120,
           child: Card(
+            margin: const EdgeInsets.only(right: 12, bottom: 4),
             semanticContainer: true,
             clipBehavior: Clip.antiAliasWithSaveLayer,
             shape: RoundedRectangleBorder(
@@ -43,17 +44,23 @@ class IntakeCard extends StatelessWidget {
                   : null,
               child: Stack(
                 children: [
-                  MealImage(
-                    imageUrl: intake.meal.mainImageUrl,
-                    fit: BoxFit.cover,
+                  Positioned.fill(
+                    child: MealImage(
+                      imageUrl: intake.meal.thumbnailImageUrl,
+                      width: double.infinity,
+                      height: double.infinity,
+                      fit: BoxFit.cover,
+                    ),
                   ),
-                  Container(
-                    // Add color shade
-                    decoration: BoxDecoration(
-                      color: Theme.of(context)
-                          .colorScheme
-                          .secondaryContainer
-                          .withValues(alpha: 0.5),
+                  Positioned.fill(
+                    child: Container(
+                      // Add color shade
+                      decoration: BoxDecoration(
+                        color: Theme.of(context)
+                            .colorScheme
+                            .secondaryContainer
+                            .withValues(alpha: 0.5),
+                      ),
                     ),
                   ),
                   Container(

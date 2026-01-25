@@ -199,7 +199,7 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
                       width: 250,
                       height: 250,
                       imageUrl: meal.mainImageUrl,
-                      fit: BoxFit.contain,
+                      fit: BoxFit.cover,
                     ),
                   ),
                   onTap: () {
