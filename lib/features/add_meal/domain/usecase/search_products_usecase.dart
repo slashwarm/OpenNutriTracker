@@ -15,7 +15,7 @@ class SearchProductsUseCase {
 
   Future<List<MealEntity>> searchFDCFoodByString(String searchString) async {
     final foods =
-        await _productsRepository.getSupabaseFDCFoodsByString(searchString);
+        await _productsRepository.getPostgresFDCFoodsByString(searchString);
     return foods;
   }
 }

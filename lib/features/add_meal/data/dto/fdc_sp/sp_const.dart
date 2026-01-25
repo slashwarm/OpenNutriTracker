@@ -12,6 +12,7 @@ class SPConst {
   static const fdcFoodId = 'fdc_id';
   static const fdcFoodDescriptionEn = 'description_en';
   static const fdcFoodDescriptionDe = 'description_de';
+  static const fdcFoodBrandName = 'brand_name';
 
   static const fdcPortionsMeasureUnitId = 'measure_unit_id';
   static const fdcPortionsAmount = 'amount';

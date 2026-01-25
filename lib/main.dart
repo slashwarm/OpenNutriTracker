@@ -51,7 +51,7 @@ Future<void> main() async {
 void _runAppWithSentryReporting(
     bool isUserInitialized, AppThemeEntity savedAppTheme) async {
   await SentryFlutter.init((options) {
-    options.dsn = Env.sentryDns;
+    options.dsn = Env.sentryDsn;
     options.tracesSampleRate = 1.0;
   },
       appRunner: () =>

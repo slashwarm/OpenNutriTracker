@@ -1,6 +1,5 @@
 import 'dart:io';
 
-import 'package:opennutritracker/features/add_meal/data/data_sources/fdc_data_source.dart';
 import 'package:opennutritracker/features/add_meal/data/data_sources/gemini_data_source.dart';
 import 'package:opennutritracker/features/add_meal/data/data_sources/off_data_source.dart';
 import 'package:opennutritracker/features/add_meal/data/data_sources/sp_fdc_data_source.dart';
@@ -8,12 +7,11 @@ import 'package:opennutritracker/features/add_meal/domain/entity/meal_entity.dar
 
 class ProductsRepository {
   final OFFDataSource _offDataSource;
-  final FDCDataSource _fdcDataSource;
   final SpFdcDataSource _spBackendDataSource;
   final GeminiDataSource _geminiDataSource;
 
-  ProductsRepository(this._offDataSource, this._fdcDataSource,
-      this._spBackendDataSource, this._geminiDataSource);
+  ProductsRepository(
+      this._offDataSource, this._spBackendDataSource, this._geminiDataSource);
 
   Future<List<MealEntity>> getOFFProductsByString(String searchString) async {
     final offWordResponse =
@@ -26,16 +24,7 @@ class ProductsRepository {
     return products;
   }
 
-  Future<List<MealEntity>> getFDCFoodsByString(String searchString) async {
-    final fdcWordResponse =
-        await _fdcDataSource.fetchSearchWordResults(searchString);
-    final products = fdcWordResponse.foods
-        .map((food) => MealEntity.fromFDCFood(food))
-        .toList();
-    return products;
-  }
-
-  Future<List<MealEntity>> getSupabaseFDCFoodsByString(
+  Future<List<MealEntity>> getPostgresFDCFoodsByString(
       String searchString) async {
     final spFdcWordResponse =
         await _spBackendDataSource.fetchSearchWordResults(searchString);
