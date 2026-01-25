@@ -17,13 +17,13 @@ class SpFdcDataSource {
       final connection = locator<Connection>();
 
       final currentLang = SupportedLanguage.fromCode(Platform.localeName);
-      final searchColumn = SPConst.getFdcFoodDescriptionColumnName(currentLang);
       final searchVector = currentLang == SupportedLanguage.de
           ? 'search_vector_de'
           : 'search_vector_en';
+      final language =
+          currentLang == SupportedLanguage.de ? 'german' : 'english';
 
-      final sql =
-          '''
+      final sql = '''
         SELECT 
           f.fdc_id, 
           f.description_en, 
@@ -40,7 +40,8 @@ class SpFdcDataSource {
             WHERE p.fdc_id = f.fdc_id
           ) as fdc_portions
         FROM fdc_food f
-        WHERE f.$searchVector @@ websearch_to_tsquery('${currentLang == SupportedLanguage.de ? 'german' : 'english'}', @query)
+        WHERE f.$searchVector @@ websearch_to_tsquery('$language', @query)
+        ORDER BY ts_rank(f.$searchVector, websearch_to_tsquery('$language', @query)) DESC
         LIMIT ${SPConst.maxNumberOfItems}
       ''';
 
