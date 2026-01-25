@@ -141,6 +141,8 @@
   "missingProductInfo": "Üründe gerekli kcal veya makro besin bilgileri eksik",
   "camera": "Kamera",
   "gallery": "Galeri",
+  "detectWithAI": "Yapay Zeka ile Tespit Et",
+  "detectWithAITooltip": "Fotoğraftan yiyecek tespit etmek için Gemini AI kullanın",
   "infoAddedIntakeLabel": "Yeni alım eklendi",
   "infoAddedActivityLabel": "Yeni aktivite eklendi",
   "editMealLabel": "Yemeği Düzenle",

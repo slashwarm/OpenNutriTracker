@@ -1,11 +1,7 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_cache_manager/flutter_cache_manager.dart';
-import 'package:opennutritracker/core/utils/locator.dart';
-import 'package:opennutritracker/features/meal_detail/presentation/widgets/meal_placeholder.dart';
+import 'package:opennutritracker/core/presentation/widgets/meal_image.dart';
 
 class ImageFullScreen extends StatefulWidget {
-
   static const fullScreenHeroTag = 'fullScreenTag';
 
   const ImageFullScreen({super.key});
@@ -28,24 +24,38 @@ class _ImageFullScreenState extends State<ImageFullScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      extendBodyBehindAppBar: true,
-      appBar: AppBar(
-        elevation: 0,
-        backgroundColor: Colors.transparent,
-      ),
-      body: InteractiveViewer(
-        child: Hero(
-          tag: ImageFullScreen.fullScreenHeroTag,
-          child: CachedNetworkImage(
-            width: double.infinity,
-            height: double.infinity,
-            cacheManager: locator<CacheManager>(),
-            imageUrl: imageUrl,
-            fit: BoxFit.cover,
-            placeholder: (context, string) => const MealPlaceholder(),
-            errorWidget: (context, url, error) => const MealPlaceholder(),
+      backgroundColor: Colors.black,
+      body: Stack(
+        children: [
+          SafeArea(
+            child: InteractiveViewer(
+              minScale: 0.5,
+              maxScale: 4.0,
+              child: Center(
+                child: Hero(
+                  tag: ImageFullScreen.fullScreenHeroTag,
+                  child: MealImage(
+                    imageUrl: imageUrl,
+                    fit: BoxFit.contain,
+                  ),
+                ),
+              ),
+            ),
           ),
-        ),
+          Positioned(
+            top: 16,
+            left: 16,
+            child: SafeArea(
+              child: CircleAvatar(
+                backgroundColor: Colors.black.withValues(alpha: 0.5),
+                child: IconButton(
+                  icon: const Icon(Icons.close, color: Colors.white),
+                  onPressed: () => Navigator.of(context).pop(),
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

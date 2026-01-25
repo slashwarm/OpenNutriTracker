@@ -230,30 +230,30 @@ class S {
     );
   }
 
-  /// `Recently`
+  /// `Recent`
   String get recentlyAddedLabel {
     return Intl.message(
-      'Recently',
+      'Recent',
       name: 'recentlyAddedLabel',
       desc: '',
       args: [],
     );
   }
 
-  /// `No meals recently added`
+  /// `No meals added recently`
   String get noMealsRecentlyAddedLabel {
     return Intl.message(
-      'No meals recently added',
+      'No meals added recently',
       name: 'noMealsRecentlyAddedLabel',
       desc: '',
       args: [],
     );
   }
 
-  /// `No activity recently added`
+  /// `No activity added recently`
   String get noActivityRecentlyAddedLabel {
     return Intl.message(
-      'No activity recently added',
+      'No activity added recently',
       name: 'noActivityRecentlyAddedLabel',
       desc: '',
       args: [],
@@ -1476,6 +1476,26 @@ class S {
     return Intl.message(
       'Gallery',
       name: 'gallery',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Detect with AI`
+  String get detectWithAI {
+    return Intl.message(
+      'Detect with AI',
+      name: 'detectWithAI',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Use Gemini AI to detect food from photo`
+  String get detectWithAITooltip {
+    return Intl.message(
+      'Use Gemini AI to detect food from photo',
+      name: 'detectWithAITooltip',
       desc: '',
       args: [],
     );

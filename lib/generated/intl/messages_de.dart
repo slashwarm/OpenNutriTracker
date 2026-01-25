@@ -112,6 +112,9 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Einträge löschen?"),
         "deleteTimeDialogTitle":
             MessageLookupByLibrary.simpleMessage("Eintrag löschen?"),
+        "detectWithAI": MessageLookupByLibrary.simpleMessage("Mit KI erkennen"),
+        "detectWithAITooltip": MessageLookupByLibrary.simpleMessage(
+            "Verwenden Sie Gemini AI, um Lebensmittel aus Fotos zu erkennen"),
         "dialogCancelLabel": MessageLookupByLibrary.simpleMessage("ABBRECHEN"),
         "dialogCopyLabel":
             MessageLookupByLibrary.simpleMessage("Nach heute kopieren"),

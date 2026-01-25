@@ -6,9 +6,9 @@ part 'env.g.dart';
 abstract class Env {
   @EnviedField(varName: 'SENTRY_DSN', obfuscate: true)
   static final String sentryDsn = _Env.sentryDsn;
-  
-  @EnviedField(varName: 'GOOGLE_AI_API_KEY', obfuscate: true)
-  static final String googleAiApiKey = _Env.googleAiApiKey;
+
+  @EnviedField(varName: 'GEMINI_API_KEY', obfuscate: true)
+  static final String geminiApiKey = _Env.geminiApiKey;
 
   @EnviedField(varName: 'FDC_API_KEY', obfuscate: true)
   static final String fdcApiKey = _Env.fdcApiKey;
