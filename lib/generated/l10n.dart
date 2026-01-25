@@ -1311,6 +1311,16 @@ class S {
     );
   }
 
+  /// `Detected by\nGemini AI`
+  String get additionalInfoLabelGemini {
+    return Intl.message(
+      'Detected by\nGemini AI',
+      name: 'additionalInfoLabelGemini',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Unknown Meal Item`
   String get additionalInfoLabelUnknown {
     return Intl.message(
@@ -1446,6 +1456,26 @@ class S {
     return Intl.message(
       'Product missing required kcal or macronutrients information',
       name: 'missingProductInfo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Camera`
+  String get camera {
+    return Intl.message(
+      'Camera',
+      name: 'camera',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Gallery`
+  String get gallery {
+    return Intl.message(
+      'Gallery',
+      name: 'gallery',
       desc: '',
       args: [],
     );

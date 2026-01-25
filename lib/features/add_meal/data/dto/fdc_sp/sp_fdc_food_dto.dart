@@ -16,6 +16,8 @@ class SpFdcFoodDTO {
   final String? descriptionEn;
   @JsonKey(name: SPConst.fdcFoodDescriptionDe)
   final String? descriptionDe;
+  @JsonKey(name: SPConst.fdcFoodBrandName)
+  final String? brandName;
 
   @JsonKey(name: SPConst.fdcNutrientsName)
   final List<FDCFoodNutrimentDTO> nutrients;
@@ -58,6 +60,7 @@ class SpFdcFoodDTO {
       {required this.fdcId,
       required this.descriptionEn,
       required this.descriptionDe,
+      required this.brandName,
       required this.nutrients,
       required this.portions});
 

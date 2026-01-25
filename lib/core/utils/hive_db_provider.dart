@@ -60,5 +60,5 @@ class HiveDBProvider extends ChangeNotifier {
         encryptionCipher: encryptionCypher);
   }
 
-  static generateNewHiveEncryptionKey() => Hive.generateSecureKey();
+  static List<int> generateNewHiveEncryptionKey() => Hive.generateSecureKey();
 }
