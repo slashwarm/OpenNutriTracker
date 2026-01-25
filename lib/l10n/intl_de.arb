@@ -137,6 +137,8 @@
   "missingProductInfo": "Produkt fehlen die erforderlichen Angaben zu Kalorien oder Makronährstoffen",
   "camera": "Kamera",
   "gallery": "Galerie",
+  "detectWithAI": "Mit KI erkennen",
+  "detectWithAITooltip": "Verwenden Sie Gemini AI, um Lebensmittel aus Fotos zu erkennen",
   "infoAddedIntakeLabel": "Neue Aufnahme hinzugefügt",
   "infoAddedActivityLabel": "Neue Aktivität hinzugefügt",
   "editMealLabel": "Mahlzeit bearbeiten",

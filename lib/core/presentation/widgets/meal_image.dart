@@ -1,0 +1,62 @@
+import 'dart:io';
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_cache_manager/flutter_cache_manager.dart';
+import 'package:opennutritracker/core/utils/locator.dart';
+import 'package:opennutritracker/features/meal_detail/presentation/widgets/meal_placeholder.dart';
+
+class MealImage extends StatelessWidget {
+  final String? imageUrl;
+  final double? width;
+  final double? height;
+  final BoxFit fit;
+
+  const MealImage({
+    super.key,
+    required this.imageUrl,
+    this.width,
+    this.height,
+    this.fit = BoxFit.cover,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    if (imageUrl == null || imageUrl!.isEmpty) {
+      return SizedBox(
+        width: width,
+        height: height,
+        child: const MealPlaceholder(),
+      );
+    }
+
+    if (imageUrl!.startsWith('http')) {
+      return CachedNetworkImage(
+        width: width,
+        height: height,
+        cacheManager: locator<CacheManager>(),
+        imageUrl: imageUrl!,
+        fit: fit,
+        placeholder: (context, url) => const MealPlaceholder(),
+        errorWidget: (context, url, error) => const MealPlaceholder(),
+      );
+    } else {
+      // Local file path
+      final file = File(imageUrl!);
+      if (file.existsSync()) {
+        return Image.file(
+          file,
+          width: width,
+          height: height,
+          fit: fit,
+          errorBuilder: (context, error, stackTrace) => const MealPlaceholder(),
+        );
+      } else {
+        return SizedBox(
+          width: width,
+          height: height,
+          child: const MealPlaceholder(),
+        );
+      }
+    }
+  }
+}

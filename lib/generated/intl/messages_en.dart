@@ -111,6 +111,9 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Delete Items?"),
         "deleteTimeDialogTitle":
             MessageLookupByLibrary.simpleMessage("Delete Item?"),
+        "detectWithAI": MessageLookupByLibrary.simpleMessage("Detect with AI"),
+        "detectWithAITooltip": MessageLookupByLibrary.simpleMessage(
+            "Use Gemini AI to detect food from photo"),
         "dialogCancelLabel": MessageLookupByLibrary.simpleMessage("CANCEL"),
         "dialogCopyLabel":
             MessageLookupByLibrary.simpleMessage("Copy to today"),
@@ -198,9 +201,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "missingProductInfo": MessageLookupByLibrary.simpleMessage(
             "Product missing required kcal or macronutrients information"),
         "noActivityRecentlyAddedLabel":
-            MessageLookupByLibrary.simpleMessage("No activity recently added"),
+            MessageLookupByLibrary.simpleMessage("No activity added recently"),
         "noMealsRecentlyAddedLabel":
-            MessageLookupByLibrary.simpleMessage("No meals recently added"),
+            MessageLookupByLibrary.simpleMessage("No meals added recently"),
         "noResultsFound":
             MessageLookupByLibrary.simpleMessage("No results found"),
         "notAvailableLabel": MessageLookupByLibrary.simpleMessage("N/A"),
@@ -602,7 +605,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "quantityLabel": MessageLookupByLibrary.simpleMessage("Quantity"),
         "readLabel": MessageLookupByLibrary.simpleMessage(
             "I have read and accept the privacy policy."),
-        "recentlyAddedLabel": MessageLookupByLibrary.simpleMessage("Recently"),
+        "recentlyAddedLabel": MessageLookupByLibrary.simpleMessage("Recent"),
         "reportErrorDialogText": MessageLookupByLibrary.simpleMessage(
             "Do you want to report an error to the developer?"),
         "retryLabel": MessageLookupByLibrary.simpleMessage("Retry"),

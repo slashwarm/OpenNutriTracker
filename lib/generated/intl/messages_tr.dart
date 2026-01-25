@@ -110,6 +110,10 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Girdiler silinsin mi?"),
         "deleteTimeDialogTitle":
             MessageLookupByLibrary.simpleMessage("Öğeyi Sil?"),
+        "detectWithAI":
+            MessageLookupByLibrary.simpleMessage("Yapay Zeka ile Tespit Et"),
+        "detectWithAITooltip": MessageLookupByLibrary.simpleMessage(
+            "Fotoğraftan yiyecek tespit etmek için Gemini AI kullanın"),
         "dialogCancelLabel": MessageLookupByLibrary.simpleMessage("İPTAL"),
         "dialogCopyLabel":
             MessageLookupByLibrary.simpleMessage("BUGÜNE KOPYALA"),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:opennutritracker/core/presentation/widgets/error_dialog.dart';
 import 'package:opennutritracker/core/utils/locator.dart';
 import 'package:opennutritracker/core/utils/navigation_options.dart';
@@ -94,6 +95,7 @@ class _AddMealScreenState extends State<AddMealScreen>
                 searchStringListener: _searchStringListener,
                 onSearchSubmit: _onSearchSubmit,
                 onBarcodePressed: _onBarcodeIconPressed,
+                onAIPressed: _onAIButtonPressed,
               ),
               const SizedBox(height: 16.0),
               TabBar(
@@ -272,6 +274,46 @@ class _AddMealScreenState extends State<AddMealScreen>
   void _onBarcodeIconPressed() {
     Navigator.of(context).pushNamed(NavigationOptions.scannerRoute,
         arguments: ScannerScreenArguments(_day, _mealType.getIntakeType()));
+  }
+
+  void _onAIButtonPressed() async {
+    final ImagePicker picker = ImagePicker();
+
+    final ImageSource? source = await showModalBottomSheet<ImageSource>(
+      context: context,
+      builder: (BuildContext context) {
+        return SafeArea(
+          child: Wrap(
+            children: [
+              ListTile(
+                leading: const Icon(Icons.photo_camera),
+                title: Text(S.of(context).camera),
+                onTap: () => Navigator.pop(context, ImageSource.camera),
+              ),
+              ListTile(
+                leading: const Icon(Icons.photo_library),
+                title: Text(S.of(context).gallery),
+                onTap: () => Navigator.pop(context, ImageSource.gallery),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+
+    if (source != null) {
+      final XFile? image = await picker.pickImage(source: source);
+      if (image != null && mounted) {
+        Navigator.of(context).pushNamed(
+          NavigationOptions.scannerRoute,
+          arguments: ScannerScreenArguments(
+            _day,
+            _mealType.getIntakeType(),
+            initialImagePath: image.path,
+          ),
+        );
+      }
+    }
   }
 
   void _onCustomAddButtonPressed(bool usesImperialUnits) {

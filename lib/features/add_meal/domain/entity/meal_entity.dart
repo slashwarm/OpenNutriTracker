@@ -127,13 +127,14 @@ class MealEntity extends Equatable {
         source: MealSourceEntity.fdc);
   }
 
-  factory MealEntity.fromFoodAnalysis(FoodAnalysis analysis) {
+  factory MealEntity.fromFoodAnalysis(FoodAnalysis analysis,
+      {String? imagePath}) {
     return MealEntity(
         code: IdGenerator.getUniqueID(),
         name: analysis.name,
         brands: null,
-        thumbnailImageUrl: null,
-        mainImageUrl: null,
+        thumbnailImageUrl: imagePath,
+        mainImageUrl: imagePath,
         url: null,
         mealQuantity: analysis.weightGrams.toStringAsFixed(0),
         mealUnit: 'g',

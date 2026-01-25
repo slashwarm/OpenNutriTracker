@@ -6,6 +6,7 @@ class MealSearchBar extends StatelessWidget {
   final ValueNotifier<String> searchStringListener;
   final Function(String) onSearchSubmit;
   final Function() onBarcodePressed;
+  final Function()? onAIPressed;
 
   final _searchTextController = TextEditingController();
 
@@ -13,7 +14,8 @@ class MealSearchBar extends StatelessWidget {
       {super.key,
       required this.searchStringListener,
       required this.onSearchSubmit,
-      required this.onBarcodePressed});
+      required this.onBarcodePressed,
+      this.onAIPressed});
 
   @override
   Widget build(BuildContext context) {
@@ -44,6 +46,36 @@ class MealSearchBar extends StatelessWidget {
               )),
         ),
         const SizedBox(width: 8.0),
+        if (onAIPressed != null) ...[
+          SizedBox(
+            height: 56,
+            width: 56,
+            child: Tooltip(
+              message: S.of(context).detectWithAITooltip,
+              child: Container(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: [
+                      Theme.of(context).colorScheme.secondary,
+                      Theme.of(context).colorScheme.tertiary,
+                    ],
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                  ),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: IconButton(
+                  onPressed: onAIPressed,
+                  icon: const Icon(Icons.auto_awesome),
+                  style: IconButton.styleFrom(
+                    foregroundColor: Theme.of(context).colorScheme.onSecondary,
+                  ),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(width: 8.0),
+        ],
         IconButton(
           onPressed: () {
             FocusManager.instance.primaryFocus?.unfocus(); // Hide Keyboard

@@ -26,6 +26,7 @@ class _ScannerScreenState extends State<ScannerScreen> {
   late DateTime _day;
 
   late ScannerBloc _scannerBloc;
+  bool _initialDetectionStarted = false;
 
   @override
   void initState() {
@@ -39,6 +40,12 @@ class _ScannerScreenState extends State<ScannerScreen> {
         ModalRoute.of(context)?.settings.arguments as ScannerScreenArguments;
     _intakeTypeEntity = args.intakeTypeEntity;
     _day = args.day;
+
+    if (args.initialImagePath != null && !_initialDetectionStarted) {
+      _initialDetectionStarted = true;
+      _scannerBloc.add(
+          ScannerDetectFoodFromImageEvent(imagePath: args.initialImagePath!));
+    }
     super.didChangeDependencies();
   }
 
@@ -180,6 +187,8 @@ class _ScannerScreenState extends State<ScannerScreen> {
 class ScannerScreenArguments {
   final DateTime day;
   final IntakeTypeEntity intakeTypeEntity;
+  final String? initialImagePath;
 
-  ScannerScreenArguments(this.day, this.intakeTypeEntity);
+  ScannerScreenArguments(this.day, this.intakeTypeEntity,
+      {this.initialImagePath});
 }

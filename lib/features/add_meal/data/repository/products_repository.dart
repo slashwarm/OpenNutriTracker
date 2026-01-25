@@ -48,6 +48,7 @@ class ProductsRepository {
           'Food detection failed or could not identify the food in the image.');
     }
 
-    return MealEntity.fromFoodAnalysis(geminiResponse);
+    return MealEntity.fromFoodAnalysis(geminiResponse,
+        imagePath: imageFile.path);
   }
 }

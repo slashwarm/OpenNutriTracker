@@ -17,7 +17,7 @@ class GeminiDataSource {
     }
 
     _model = GenerativeModel(
-      model: 'gemini-flash-latest',
+      model: 'gemini-3-flash-preview',
       apiKey: apiKey,
       generationConfig: GenerationConfig(
         responseMimeType: 'application/json',
