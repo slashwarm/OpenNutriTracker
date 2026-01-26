@@ -40,6 +40,7 @@ class MealSearchBar extends StatelessWidget {
                   hintText: S.of(context).searchLabel,
                   prefixIcon: const Icon(Icons.search_outlined),
                   suffixIcon: IconButton(
+                    iconSize: 20,
                     icon: const Icon(CustomIcons.barcode_scan),
                     onPressed: () {
                       onBarcodePressed();
