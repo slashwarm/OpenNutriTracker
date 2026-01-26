@@ -25,12 +25,17 @@ class MealImage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (imageBytes != null && imageBytes!.isNotEmpty) {
-      return Image.memory(
-        imageBytes!,
+      return SizedBox(
         width: width,
         height: height,
-        fit: fit,
-        errorBuilder: (context, error, stackTrace) => const MealPlaceholder(),
+        child: Image.memory(
+          imageBytes!,
+          width: width,
+          height: height,
+          fit: fit,
+          errorBuilder: (context, error, stackTrace) =>
+              const MealPlaceholder(iconSize: 24),
+        ),
       );
     }
 
@@ -38,45 +43,60 @@ class MealImage extends StatelessWidget {
       return SizedBox(
         width: width,
         height: height,
-        child: const MealPlaceholder(),
+        child: const MealPlaceholder(iconSize: 24),
       );
     }
 
     if (imageUrl!.startsWith('http')) {
-      return CachedNetworkImage(
+      return SizedBox(
         width: width,
         height: height,
-        cacheManager: locator<CacheManager>(),
-        imageUrl: imageUrl!,
-        fit: fit,
-        placeholder: (context, url) => const MealPlaceholder(),
-        errorWidget: (context, url, error) => const MealPlaceholder(),
+        child: CachedNetworkImage(
+          width: width,
+          height: height,
+          cacheManager: locator<CacheManager>(),
+          imageUrl: imageUrl!,
+          fit: fit,
+          placeholder: (context, url) => const MealPlaceholder(iconSize: 24),
+          errorWidget: (context, url, error) =>
+              const MealPlaceholder(iconSize: 24),
+        ),
       );
     } else {
       // Local file path or blob URL
       if (kIsWeb) {
-        return Image.network(
-          imageUrl!,
+        return SizedBox(
           width: width,
           height: height,
-          fit: fit,
-          errorBuilder: (context, error, stackTrace) => const MealPlaceholder(),
+          child: Image.network(
+            imageUrl!,
+            width: width,
+            height: height,
+            fit: fit,
+            errorBuilder: (context, error, stackTrace) =>
+                const MealPlaceholder(iconSize: 24),
+          ),
         );
       }
       final file = File(imageUrl!);
       if (file.existsSync()) {
-        return Image.file(
-          file,
+        return SizedBox(
           width: width,
           height: height,
-          fit: fit,
-          errorBuilder: (context, error, stackTrace) => const MealPlaceholder(),
+          child: Image.file(
+            file,
+            width: width,
+            height: height,
+            fit: fit,
+            errorBuilder: (context, error, stackTrace) =>
+                const MealPlaceholder(iconSize: 24),
+          ),
         );
       } else {
         return SizedBox(
           width: width,
           height: height,
-          child: const MealPlaceholder(),
+          child: const MealPlaceholder(iconSize: 24),
         );
       }
     }

@@ -102,7 +102,8 @@ class MealEntity extends Equatable {
         name: offProduct.getLocaleName(
             SupportedLanguage.fromCode(kIsWeb ? 'en' : Platform.localeName)),
         brands: offProduct.brands,
-        thumbnailImageUrl: offProduct.image_front_thumb_url,
+        thumbnailImageUrl:
+            offProduct.image_front_url ?? offProduct.image_front_thumb_url,
         mainImageUrl: offProduct.image_front_url,
         url: offProduct.url,
         mealQuantity: offProduct.product_quantity?.toString(),

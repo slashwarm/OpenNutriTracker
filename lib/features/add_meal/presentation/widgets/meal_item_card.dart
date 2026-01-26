@@ -29,55 +29,70 @@ class MealItemCard extends StatelessWidget {
         borderRadius: const BorderRadius.all(Radius.circular(12)),
       ),
       child: InkWell(
-        child: SizedBox(
-          height: 100,
-          child: Center(
-              child: ListTile(
-            leading: ClipRRect(
-              borderRadius: BorderRadius.circular(16),
-              child: MealImage(
-                imageUrl: mealEntity.thumbnailImageUrl,
-                width: 60,
-                height: 60,
-                fit: BoxFit.cover,
-              ),
-            ),
-            title: AutoSizeText.rich(
-                TextSpan(
-                    text: mealEntity.name ?? "?",
-                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        color: Theme.of(context).colorScheme.onSurface),
-                    children: [
-                      TextSpan(
-                          text: ' ${mealEntity.brands ?? ""}',
-                          style: Theme.of(context)
-                              .textTheme
-                              .titleMedium
-                              ?.copyWith(
-                                  color: Theme.of(context)
-                                      .colorScheme
-                                      .onSurface
-                                      .withValues(alpha: 0.8))),
-                    ]),
-                style: Theme.of(context).textTheme.titleLarge,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis),
-            subtitle: mealEntity.mealQuantity != null
-                ? MealValueUnitText(
-                    value: double.parse(mealEntity.mealQuantity ?? "0"),
-                    meal: mealEntity,
-                    usesImperialUnits: usesImperialUnits)
-                : const SizedBox(),
-            trailing: IconButton(
-              style: IconButton.styleFrom(
-                foregroundColor: Theme.of(context).colorScheme.onSurface,
-              ),
-              icon: const Icon(Icons.add_outlined),
-              onPressed: () => _onItemPressed(context),
-            ),
-          )),
-        ),
         onTap: () => _onItemPressed(context),
+        child: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Row(
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(12),
+                child: MealImage(
+                  imageUrl: mealEntity.thumbnailImageUrl,
+                  imageBytes: mealEntity.imageBytes,
+                  width: 80,
+                  height: 80,
+                  fit: BoxFit.cover,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    AutoSizeText.rich(
+                        TextSpan(
+                            text: mealEntity.name ?? "?",
+                            style: Theme.of(context)
+                                .textTheme
+                                .titleLarge
+                                ?.copyWith(
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .onSurface),
+                            children: [
+                              TextSpan(
+                                  text: ' ${mealEntity.brands ?? ""}',
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .titleMedium
+                                      ?.copyWith(
+                                          color: Theme.of(context)
+                                              .colorScheme
+                                              .onSurface
+                                              .withValues(alpha: 0.8))),
+                            ]),
+                        style: Theme.of(context).textTheme.titleLarge,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis),
+                    if (mealEntity.mealQuantity != null)
+                      MealValueUnitText(
+                          value: double.parse(mealEntity.mealQuantity ?? "0"),
+                          meal: mealEntity,
+                          usesImperialUnits: usesImperialUnits)
+                  ],
+                ),
+              ),
+              IconButton(
+                style: IconButton.styleFrom(
+                  foregroundColor: Theme.of(context).colorScheme.onSurface,
+                ),
+                icon: const Icon(Icons.add_outlined),
+                onPressed: () => _onItemPressed(context),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
