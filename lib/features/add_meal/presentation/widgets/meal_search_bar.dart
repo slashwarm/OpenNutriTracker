@@ -31,7 +31,11 @@ class MealSearchBar extends StatelessWidget {
                 onChanged: (input) {
                   searchStringListener.value = input;
                 },
-                onSubmitted: onSearchSubmit,
+                onSubmitted: (value) {
+                  if (value.trim().isNotEmpty) {
+                    onSearchSubmit(value);
+                  }
+                },
                 decoration: InputDecoration(
                   hintText: S.of(context).searchLabel,
                   prefixIcon: const Icon(Icons.search_outlined),
@@ -52,8 +56,11 @@ class MealSearchBar extends StatelessWidget {
             aspectRatio: 1,
             child: IconButton(
               onPressed: () {
-                FocusManager.instance.primaryFocus?.unfocus(); // Hide Keyboard
-                onSearchSubmit(_searchTextController.text);
+                if (_searchTextController.text.trim().isNotEmpty) {
+                  FocusManager.instance.primaryFocus
+                      ?.unfocus(); // Hide Keyboard
+                  onSearchSubmit(_searchTextController.text);
+                }
               },
               icon: const Icon(Icons.search_outlined),
               style: IconButton.styleFrom(
