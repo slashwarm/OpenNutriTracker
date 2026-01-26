@@ -29,10 +29,19 @@ class _ScannerScreenState extends State<ScannerScreen> {
   late ScannerBloc _scannerBloc;
   bool _initialDetectionStarted = false;
 
+  late MobileScannerController _cameraController;
+
   @override
   void initState() {
     _scannerBloc = locator<ScannerBloc>();
+    _cameraController = MobileScannerController();
     super.initState();
+  }
+
+  @override
+  void dispose() {
+    _cameraController.dispose();
+    super.dispose();
   }
 
   @override
@@ -90,14 +99,13 @@ class _ScannerScreenState extends State<ScannerScreen> {
   }
 
   Scaffold _getScannerContent(BuildContext context) {
-    final cameraController = MobileScannerController();
     return Scaffold(
       appBar: AppBar(
         title: Text(S.of(context).scanProductLabel),
         actions: [
           IconButton(
             icon: ValueListenableBuilder(
-              valueListenable: cameraController,
+              valueListenable: _cameraController,
               builder: (context, state, child) {
                 switch (state.torchState) {
                   case TorchState.off || TorchState.unavailable:
@@ -108,11 +116,11 @@ class _ScannerScreenState extends State<ScannerScreen> {
                 }
               },
             ),
-            onPressed: () => cameraController.toggleTorch(),
+            onPressed: () => _cameraController.toggleTorch(),
           ),
           IconButton(
             icon: const Icon(Icons.flip_camera_android_outlined),
-            onPressed: () => cameraController.switchCamera(),
+            onPressed: () => _cameraController.switchCamera(),
           ),
           IconButton(
             icon: const Icon(Icons.photo_camera_outlined),
@@ -121,12 +129,11 @@ class _ScannerScreenState extends State<ScannerScreen> {
         ],
       ),
       body: MobileScanner(
-          controller: cameraController,
+          controller: _cameraController,
           onDetect: (capture) {
             final List<Barcode> barcodes = capture.barcodes;
             for (final barcode in barcodes) {
-              if (barcode.rawValue != null &&
-                  barcode.type == BarcodeType.product) {
+              if (barcode.rawValue != null) {
                 final barcodeResult = barcode.rawValue;
                 if (barcodeResult != null) {
                   _scannedBarcode = barcodeResult;
