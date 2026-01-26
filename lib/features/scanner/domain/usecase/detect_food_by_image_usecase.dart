@@ -1,6 +1,6 @@
 import 'dart:io';
 import 'package:flutter/foundation.dart';
-import 'package:http/http.dart' as http;
+import 'package:image_picker/image_picker.dart';
 
 import 'package:opennutritracker/features/add_meal/data/repository/products_repository.dart';
 import 'package:opennutritracker/features/add_meal/domain/entity/meal_entity.dart';
@@ -12,13 +12,11 @@ class DetectFoodByImageUseCase {
 
   Future<MealEntity> detectFoodByImage(String imagePath) async {
     if (kIsWeb) {
-      // On web, imagePath might be a blob URL
-      final response = await http.get(Uri.parse(imagePath));
-      if (response.statusCode == 200) {
-        return await detectFoodByBytes(response.bodyBytes,
-            imagePath: imagePath);
-      }
-      throw Exception('Failed to fetch image bytes from URL: $imagePath');
+      // On web, imagePath might be a blob URL. http.get is unreliable for blob URLs.
+      // XFile is the recommended way to read from blob URLs on Web.
+      final xFile = XFile(imagePath);
+      final bytes = await xFile.readAsBytes();
+      return await detectFoodByBytes(bytes, imagePath: imagePath);
     }
     final imageFile = File(imagePath);
     return await _productsRepository.detectFoodFromImage(imageFile);
