@@ -17,3 +17,5 @@ jobs:
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_OPEN_NUTRI_TRACKER }}
           channelId: live
           projectId: open-nutri-tracker
+        env:
+          FIREBASE_CLI_EXPERIMENTS: webframeworks
