@@ -1,3 +1,4 @@
+import 'dart:typed_data';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 import 'package:logging/logging.dart';
@@ -52,6 +53,21 @@ class ScannerBloc extends Bloc<ScannerEvent, ScannerState> {
             product: result, usesImperialUnits: config.usesImperialUnits));
       } catch (exception, stack) {
         _log.severe('Error detecting food from image', exception, stack);
+        emit(const ScannerFailedState(ScannerFailedStateType.error));
+      }
+    });
+
+    on<ScannerDetectFoodFromBytesEvent>((event, emit) async {
+      emit(ScannerLoadingState());
+
+      try {
+        final result = await _detectFoodByImageUseCase
+            .detectFoodByBytes(event.bytes, imagePath: event.imagePath);
+        final config = await _getConfigUsecase.getConfig();
+        emit(ScannerLoadedState(
+            product: result, usesImperialUnits: config.usesImperialUnits));
+      } catch (exception, stack) {
+        _log.severe('Error detecting food from bytes', exception, stack);
         emit(const ScannerFailedState(ScannerFailedStateType.error));
       }
     });

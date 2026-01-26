@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:archive/archive.dart';
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/foundation.dart';
 import 'package:opennutritracker/core/data/data_source/user_activity_dbo.dart';
 import 'package:opennutritracker/core/data/dbo/intake_dbo.dart';
 import 'package:opennutritracker/core/data/dbo/tracked_day_dbo.dart';
@@ -30,14 +31,25 @@ class ImportDataUsecase {
       // allowedExtensions: ['zip'],
     );
 
-    if (result == null || result.files.single.path == null) {
+    if (result == null) {
       throw Exception('No file selected');
     }
 
-    // Read the file bytes using the file path
-    final file = File(result.files.single.path!);
-    final zipBytes = await file.readAsBytes();
-    final archive = ZipDecoder().decodeBytes(zipBytes);
+    final Uint8List zipBytes;
+    if (kIsWeb) {
+      if (result.files.single.bytes == null) {
+        throw Exception('File bytes are null');
+      }
+      zipBytes = result.files.single.bytes!;
+    } else {
+      if (result.files.single.path == null) {
+        throw Exception('File path is null');
+      }
+      final file = File(result.files.single.path!);
+      zipBytes = await file.readAsBytes();
+    }
+    final archive = await compute(
+        (Uint8List arg) => ZipDecoder().decodeBytes(arg), zipBytes);
 
     // Extract and process user activity data
     final userActivityFile = archive.findFile(userActivityJsonFileName);

@@ -25,3 +25,13 @@ class ScannerDetectFoodFromImageEvent extends ScannerEvent {
   @override
   List<Object?> get props => [imagePath];
 }
+
+class ScannerDetectFoodFromBytesEvent extends ScannerEvent {
+  final Uint8List bytes;
+  final String? imagePath;
+
+  const ScannerDetectFoodFromBytesEvent({required this.bytes, this.imagePath});
+
+  @override
+  List<Object?> get props => [bytes, imagePath];
+}

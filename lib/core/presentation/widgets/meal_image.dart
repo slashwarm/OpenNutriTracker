@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:flutter/foundation.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
@@ -40,7 +41,16 @@ class MealImage extends StatelessWidget {
         errorWidget: (context, url, error) => const MealPlaceholder(),
       );
     } else {
-      // Local file path
+      // Local file path or blob URL
+      if (kIsWeb) {
+        return Image.network(
+          imageUrl!,
+          width: width,
+          height: height,
+          fit: fit,
+          errorBuilder: (context, error, stackTrace) => const MealPlaceholder(),
+        );
+      }
       final file = File(imageUrl!);
       if (file.existsSync()) {
         return Image.file(

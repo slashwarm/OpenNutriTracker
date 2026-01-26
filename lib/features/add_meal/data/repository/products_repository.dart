@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:opennutritracker/features/add_meal/data/data_sources/fdc_data_source.dart';
 import 'package:opennutritracker/features/add_meal/data/data_sources/gemini_data_source.dart';
@@ -40,15 +41,19 @@ class ProductsRepository {
   }
 
   Future<MealEntity> detectFoodFromImage(File imageFile) async {
-    final geminiResponse =
-        await _geminiDataSource.detectFoodAndNutrients(imageFile);
+    final bytes = await imageFile.readAsBytes();
+    return await detectFoodFromBytes(bytes, imagePath: imageFile.path);
+  }
+
+  Future<MealEntity> detectFoodFromBytes(Uint8List bytes,
+      {String? imagePath}) async {
+    final geminiResponse = await _geminiDataSource.analyzeFoodImage(bytes);
 
     if (geminiResponse == null) {
       throw Exception(
           'Food detection failed or could not identify the food in the image.');
     }
 
-    return MealEntity.fromFoodAnalysis(geminiResponse,
-        imagePath: imageFile.path);
+    return MealEntity.fromFoodAnalysis(geminiResponse, imagePath: imagePath);
   }
 }

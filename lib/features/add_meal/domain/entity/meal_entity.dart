@@ -1,4 +1,5 @@
-import 'dart:io';
+import 'dart:io' show Platform;
+import 'package:flutter/foundation.dart';
 
 import 'package:equatable/equatable.dart';
 import 'package:opennutritracker/core/data/dbo/meal_dbo.dart';
@@ -92,8 +93,8 @@ class MealEntity extends Equatable {
   factory MealEntity.fromOFFProduct(OFFProductDTO offProduct) {
     return MealEntity(
         code: offProduct.code,
-        name: offProduct
-            .getLocaleName(SupportedLanguage.fromCode(Platform.localeName)),
+        name: offProduct.getLocaleName(
+            SupportedLanguage.fromCode(kIsWeb ? 'en' : Platform.localeName)),
         brands: offProduct.brands,
         thumbnailImageUrl: offProduct.image_front_thumb_url,
         mainImageUrl: offProduct.image_front_url,
@@ -114,7 +115,7 @@ class MealEntity extends Equatable {
     return MealEntity(
         code: fdcId,
         name: foodItem.getLocaleDescription(
-            SupportedLanguage.fromCode(Platform.localeName)),
+            SupportedLanguage.fromCode(kIsWeb ? 'en' : Platform.localeName)),
         brands: null,
         url: FDCConst.getFoodDetailUrlString(fdcId),
         mealQuantity: null,

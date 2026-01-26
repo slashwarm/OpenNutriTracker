@@ -1,7 +1,7 @@
 import 'dart:convert';
-import 'dart:typed_data';
 
-import 'package:archive/archive_io.dart';
+import 'package:archive/archive.dart';
+import 'package:flutter/foundation.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:opennutritracker/core/data/repository/intake_repository.dart';
 import 'package:opennutritracker/core/data/repository/tracked_day_repository.dart';
@@ -57,7 +57,8 @@ class ExportDataUsecase {
     );
 
     // Save the zip file to the user specified location
-    final zipBytes = ZipEncoder().encode(archive);
+    final zipBytes =
+        await compute((Archive arg) => ZipEncoder().encode(arg), archive);
     final result = await FilePicker.platform.saveFile(
       fileName: exportZipFileName,
       type: FileType.custom,
