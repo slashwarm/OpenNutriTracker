@@ -199,14 +199,16 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
                       width: 250,
                       height: 250,
                       imageUrl: meal.mainImageUrl,
+                      imageBytes: meal.imageBytes,
                       fit: BoxFit.cover,
                     ),
                   ),
                   onTap: () {
                     Navigator.of(context).pushNamed(
                         NavigationOptions.imageFullScreenRoute,
-                        arguments:
-                            ImageFullScreenArguments(meal.mainImageUrl ?? ""));
+                        arguments: ImageFullScreenArguments(
+                            meal.mainImageUrl ?? "",
+                            imageBytes: meal.imageBytes));
                   }),
             ),
           ),

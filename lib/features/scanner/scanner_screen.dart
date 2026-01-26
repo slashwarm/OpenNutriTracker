@@ -166,7 +166,12 @@ class _ScannerScreenState extends State<ScannerScreen> {
     );
 
     if (source != null) {
-      final XFile? image = await picker.pickImage(source: source);
+      final XFile? image = await picker.pickImage(
+        source: source,
+        maxWidth: 800,
+        maxHeight: 800,
+        imageQuality: 85,
+      );
       if (image != null && mounted) {
         if (kIsWeb) {
           final bytes = await image.readAsBytes();

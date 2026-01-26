@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:json_annotation/json_annotation.dart';
 import 'package:opennutritracker/core/data/dbo/meal_nutriments_dbo.dart';
@@ -42,6 +43,10 @@ class MealDBO extends HiveObject {
   @HiveField(11)
   final MealNutrimentsDBO nutriments;
 
+  @HiveField(13)
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  final Uint8List? imageBytes;
+
   MealDBO(
       {required this.code,
       required this.name,
@@ -55,7 +60,8 @@ class MealDBO extends HiveObject {
       required this.servingUnit,
       required this.servingSize,
       required this.nutriments,
-      required this.source});
+      required this.source,
+      this.imageBytes});
 
   factory MealDBO.fromMealEntity(MealEntity mealEntity) => MealDBO(
         code: mealEntity.code,
@@ -72,6 +78,7 @@ class MealDBO extends HiveObject {
         nutriments: MealNutrimentsDBO.fromProductNutrimentsEntity(
             mealEntity.nutriments),
         source: MealSourceDBO.fromMealSourceEntity(mealEntity.source),
+        imageBytes: mealEntity.imageBytes,
       );
 
   factory MealDBO.fromJson(Map<String, dynamic> json) =>

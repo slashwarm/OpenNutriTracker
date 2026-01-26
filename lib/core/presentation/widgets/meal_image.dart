@@ -8,6 +8,7 @@ import 'package:opennutritracker/features/meal_detail/presentation/widgets/meal_
 
 class MealImage extends StatelessWidget {
   final String? imageUrl;
+  final Uint8List? imageBytes;
   final double? width;
   final double? height;
   final BoxFit fit;
@@ -15,6 +16,7 @@ class MealImage extends StatelessWidget {
   const MealImage({
     super.key,
     required this.imageUrl,
+    this.imageBytes,
     this.width,
     this.height,
     this.fit = BoxFit.cover,
@@ -22,6 +24,16 @@ class MealImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (imageBytes != null && imageBytes!.isNotEmpty) {
+      return Image.memory(
+        imageBytes!,
+        width: width,
+        height: height,
+        fit: fit,
+        errorBuilder: (context, error, stackTrace) => const MealPlaceholder(),
+      );
+    }
+
     if (imageUrl == null || imageUrl!.isEmpty) {
       return SizedBox(
         width: width,

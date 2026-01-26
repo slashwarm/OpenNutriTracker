@@ -1,5 +1,5 @@
 import 'dart:io';
-import 'dart:typed_data';
+import 'package:flutter/foundation.dart';
 
 import 'package:opennutritracker/features/add_meal/data/data_sources/fdc_data_source.dart';
 import 'package:opennutritracker/features/add_meal/data/data_sources/gemini_data_source.dart';
@@ -54,6 +54,7 @@ class ProductsRepository {
           'Food detection failed or could not identify the food in the image.');
     }
 
-    return MealEntity.fromFoodAnalysis(geminiResponse, imagePath: imagePath);
+    return MealEntity.fromFoodAnalysis(geminiResponse,
+        imagePath: imagePath, imageBytes: bytes);
   }
 }

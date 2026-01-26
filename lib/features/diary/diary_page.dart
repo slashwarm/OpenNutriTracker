@@ -155,13 +155,8 @@ class _DiaryPageState extends State<DiaryPage> with WidgetsBindingObserver {
     } else {
       finalType = type.getIntakeType();
     }
-    _mealDetailBloc.addIntake(
-        context,
-        intakeEntity.unit,
-        intakeEntity.amount.toString(),
-        finalType,
-        intakeEntity.meal,
-        DateTime.now());
+    _mealDetailBloc.addIntake(intakeEntity.unit, intakeEntity.amount.toString(),
+        finalType, intakeEntity.meal, DateTime.now());
     _diaryBloc.updateHomePage();
   }
 

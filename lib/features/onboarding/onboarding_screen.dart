@@ -267,7 +267,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     final usesImperialUnits = _onboardingBloc.userSelection.usesImperialUnits;
     if (userEntity != null) {
       _onboardingBloc.saveOnboardingData(
-          context, userEntity, hasAcceptedDataCollection, usesImperialUnits);
+          userEntity, hasAcceptedDataCollection, usesImperialUnits);
       Navigator.pushReplacementNamed(context, NavigationOptions.mainRoute);
     } else {
       // Error with user input

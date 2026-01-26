@@ -43,6 +43,8 @@ class MealEntity extends Equatable {
 
   final MealNutrimentsEntity nutriments;
 
+  final Uint8List? imageBytes;
+
   bool get isLiquid => liquidUnits.contains(mealUnit);
 
   bool get isSolid => solidUnits.contains(mealUnit);
@@ -60,7 +62,8 @@ class MealEntity extends Equatable {
       required this.servingUnit,
       required this.servingSize,
       required this.nutriments,
-      required this.source});
+      required this.source,
+      this.imageBytes});
 
   factory MealEntity.empty() => MealEntity(
       code: IdGenerator.getUniqueID(),
@@ -88,7 +91,10 @@ class MealEntity extends Equatable {
       servingSize: mealDBO.servingSize,
       nutriments:
           MealNutrimentsEntity.fromMealNutrimentsDBO(mealDBO.nutriments),
-      source: MealSourceEntity.fromMealSourceDBO(mealDBO.source));
+      source: MealSourceEntity.fromMealSourceDBO(mealDBO.source),
+      imageBytes: mealDBO.imageBytes != null
+          ? Uint8List.fromList(mealDBO.imageBytes!)
+          : null);
 
   factory MealEntity.fromOFFProduct(OFFProductDTO offProduct) {
     return MealEntity(
@@ -129,7 +135,7 @@ class MealEntity extends Equatable {
   }
 
   factory MealEntity.fromFoodAnalysis(FoodAnalysis analysis,
-      {String? imagePath}) {
+      {String? imagePath, Uint8List? imageBytes}) {
     return MealEntity(
         code: IdGenerator.getUniqueID(),
         name: analysis.name,
@@ -151,7 +157,8 @@ class MealEntity extends Equatable {
           saturatedFat100: null,
           fiber100: null,
         ),
-        source: MealSourceEntity.gemini);
+        source: MealSourceEntity.gemini,
+        imageBytes: imageBytes);
   }
 
   /// Value returned from OFF can either be String, int or double.

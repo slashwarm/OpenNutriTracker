@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:opennutritracker/core/presentation/widgets/meal_image.dart';
 
@@ -12,12 +13,14 @@ class ImageFullScreen extends StatefulWidget {
 
 class _ImageFullScreenState extends State<ImageFullScreen> {
   late String imageUrl;
+  late Uint8List? imageBytes;
 
   @override
   void didChangeDependencies() {
     final args =
         ModalRoute.of(context)?.settings.arguments as ImageFullScreenArguments;
     imageUrl = args.imageUrl;
+    imageBytes = args.imageBytes;
     super.didChangeDependencies();
   }
 
@@ -36,6 +39,7 @@ class _ImageFullScreenState extends State<ImageFullScreen> {
                   tag: ImageFullScreen.fullScreenHeroTag,
                   child: MealImage(
                     imageUrl: imageUrl,
+                    imageBytes: imageBytes,
                     fit: BoxFit.contain,
                   ),
                 ),
@@ -63,6 +67,7 @@ class _ImageFullScreenState extends State<ImageFullScreen> {
 
 class ImageFullScreenArguments {
   final String imageUrl;
+  final Uint8List? imageBytes;
 
-  ImageFullScreenArguments(this.imageUrl);
+  ImageFullScreenArguments(this.imageUrl, {this.imageBytes});
 }

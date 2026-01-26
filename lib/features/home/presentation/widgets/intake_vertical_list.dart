@@ -223,7 +223,7 @@ class _IntakeVerticalListState extends State<IntakeVerticalList> {
   }
 
   void _onItemDropped(IntakeEntity entity) {
-    _mealDetailBloc.addIntake(context, entity.unit, entity.amount.toString(),
+    _mealDetailBloc.addIntake(entity.unit, entity.amount.toString(),
         widget.addMealType.getIntakeType(), entity.meal, entity.dateTime);
     _homeBloc.deleteIntakeItem(entity);
 

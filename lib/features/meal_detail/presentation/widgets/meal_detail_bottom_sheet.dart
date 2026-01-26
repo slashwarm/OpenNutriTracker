@@ -157,7 +157,6 @@ class MealDetailBottomSheet extends StatelessWidget {
 
   void onAddButtonPressed(BuildContext context) {
     mealDetailBloc.addIntake(
-        context,
         mealDetailBloc.state.selectedUnit,
         mealDetailBloc.state.totalQuantityConverted,
         intakeTypeEntity,

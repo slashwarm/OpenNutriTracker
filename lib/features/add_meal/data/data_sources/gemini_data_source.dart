@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
-import 'dart:typed_data';
+import 'package:flutter/foundation.dart';
 import 'package:logging/logging.dart';
 import 'package:google_generative_ai/google_generative_ai.dart';
 import 'package:opennutritracker/core/utils/env.dart';
