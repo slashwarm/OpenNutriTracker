@@ -30,13 +30,14 @@ class MealDBOAdapter extends TypeAdapter<MealDBO> {
       servingSize: fields[12] as String?,
       nutriments: fields[11] as MealNutrimentsDBO,
       source: fields[10] as MealSourceDBO,
+      imageBytes: fields[13] as Uint8List?,
     );
   }
 
   @override
   void write(BinaryWriter writer, MealDBO obj) {
     writer
-      ..writeByte(13)
+      ..writeByte(14)
       ..writeByte(0)
       ..write(obj.code)
       ..writeByte(1)
@@ -62,7 +63,9 @@ class MealDBOAdapter extends TypeAdapter<MealDBO> {
       ..writeByte(10)
       ..write(obj.source)
       ..writeByte(11)
-      ..write(obj.nutriments);
+      ..write(obj.nutriments)
+      ..writeByte(13)
+      ..write(obj.imageBytes);
   }
 
   @override

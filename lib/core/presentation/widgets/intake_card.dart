@@ -47,6 +47,7 @@ class IntakeCard extends StatelessWidget {
                   Positioned.fill(
                     child: MealImage(
                       imageUrl: intake.meal.thumbnailImageUrl,
+                      imageBytes: intake.meal.imageBytes,
                       width: double.infinity,
                       height: double.infinity,
                       fit: BoxFit.cover,

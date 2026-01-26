@@ -45,10 +45,15 @@ class _AddMealScreenState extends State<AddMealScreen>
     _recentMealBloc = locator<RecentMealBloc>();
     _tabController = TabController(length: 3, vsync: this);
     _tabController.addListener(() {
-      // Update search results when tab changes
-      _onSearchSubmit(_searchStringListener.value);
+      if (!_tabController.indexIsChanging) {
+        _onSearchSubmit(_searchStringListener.value);
+      }
     });
     super.initState();
+    // Initial load for current tab
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _onSearchSubmit(_searchStringListener.value);
+    });
   }
 
   @override
@@ -117,40 +122,42 @@ class _AddMealScreenState extends State<AddMealScreen>
                           child: Text(S.of(context).searchResultsLabel,
                               style:
                                   Theme.of(context).textTheme.headlineSmall)),
-                      BlocBuilder<ProductsBloc, ProductsState>(
-                        bloc: _productsBloc,
-                        builder: (context, state) {
-                          if (state is ProductsInitial) {
-                            return const DefaultsResultsWidget();
-                          } else if (state is ProductsLoadingState) {
-                            return const Padding(
-                              padding: EdgeInsets.only(top: 32),
-                              child: CircularProgressIndicator(),
-                            );
-                          } else if (state is ProductsLoadedState) {
-                            return state.products.isNotEmpty
-                                ? Flexible(
-                                    child: ListView.builder(
-                                        itemCount: state.products.length,
-                                        itemBuilder: (context, index) {
-                                          return MealItemCard(
-                                            day: _day,
-                                            mealEntity: state.products[index],
-                                            addMealType: _mealType,
-                                            usesImperialUnits:
-                                                state.usesImperialUnits,
-                                          );
-                                        }))
-                                : const NoResultsWidget();
-                          } else if (state is ProductsFailedState) {
-                            return ErrorDialog(
-                              errorText: S.of(context).errorFetchingProductData,
-                              onRefreshPressed: _onProductsRefreshButtonPressed,
-                            );
-                          } else {
-                            return const SizedBox();
-                          }
-                        },
+                      Expanded(
+                        child: BlocBuilder<ProductsBloc, ProductsState>(
+                          bloc: _productsBloc,
+                          builder: (context, state) {
+                            if (state is ProductsInitial) {
+                              return const DefaultsResultsWidget();
+                            } else if (state is ProductsLoadingState) {
+                              return const Center(
+                                child: CircularProgressIndicator(),
+                              );
+                            } else if (state is ProductsLoadedState) {
+                              return state.products.isNotEmpty
+                                  ? ListView.builder(
+                                      itemCount: state.products.length,
+                                      itemBuilder: (context, index) {
+                                        return MealItemCard(
+                                          day: _day,
+                                          mealEntity: state.products[index],
+                                          addMealType: _mealType,
+                                          usesImperialUnits:
+                                              state.usesImperialUnits,
+                                        );
+                                      })
+                                  : const NoResultsWidget();
+                            } else if (state is ProductsFailedState) {
+                              return ErrorDialog(
+                                errorText:
+                                    S.of(context).errorFetchingProductData,
+                                onRefreshPressed:
+                                    _onProductsRefreshButtonPressed,
+                              );
+                            } else {
+                              return const SizedBox();
+                            }
+                          },
+                        ),
                       )
                     ],
                   ),
@@ -162,83 +169,81 @@ class _AddMealScreenState extends State<AddMealScreen>
                           child: Text(S.of(context).searchResultsLabel,
                               style:
                                   Theme.of(context).textTheme.headlineSmall)),
-                      BlocBuilder<FoodBloc, FoodState>(
-                        bloc: _foodBloc,
-                        builder: (context, state) {
-                          if (state is FoodInitial) {
-                            return const DefaultsResultsWidget();
-                          } else if (state is FoodLoadingState) {
-                            return const Padding(
-                              padding: EdgeInsets.only(top: 32),
-                              child: CircularProgressIndicator(),
-                            );
-                          } else if (state is FoodLoadedState) {
-                            return state.food.isNotEmpty
-                                ? Flexible(
-                                    child: ListView.builder(
-                                        itemCount: state.food.length,
-                                        itemBuilder: (context, index) {
-                                          return MealItemCard(
-                                            day: _day,
-                                            mealEntity: state.food[index],
-                                            addMealType: _mealType,
-                                            usesImperialUnits:
-                                                state.usesImperialUnits,
-                                          );
-                                        }))
-                                : const NoResultsWidget();
-                          } else if (state is FoodFailedState) {
-                            return ErrorDialog(
-                              errorText: S.of(context).errorFetchingProductData,
-                              onRefreshPressed: _onFoodRefreshButtonPressed,
-                            );
-                          } else {
-                            return const SizedBox();
-                          }
-                        },
+                      Expanded(
+                        child: BlocBuilder<FoodBloc, FoodState>(
+                          bloc: _foodBloc,
+                          builder: (context, state) {
+                            if (state is FoodInitial) {
+                              return const DefaultsResultsWidget();
+                            } else if (state is FoodLoadingState) {
+                              return const Center(
+                                child: CircularProgressIndicator(),
+                              );
+                            } else if (state is FoodLoadedState) {
+                              return state.food.isNotEmpty
+                                  ? ListView.builder(
+                                      itemCount: state.food.length,
+                                      itemBuilder: (context, index) {
+                                        return MealItemCard(
+                                          day: _day,
+                                          mealEntity: state.food[index],
+                                          addMealType: _mealType,
+                                          usesImperialUnits:
+                                              state.usesImperialUnits,
+                                        );
+                                      })
+                                  : const NoResultsWidget();
+                            } else if (state is FoodFailedState) {
+                              return ErrorDialog(
+                                errorText:
+                                    S.of(context).errorFetchingProductData,
+                                onRefreshPressed: _onFoodRefreshButtonPressed,
+                              );
+                            } else {
+                              return const SizedBox();
+                            }
+                          },
+                        ),
                       )
                     ],
                   ),
                   Column(
                     children: [
-                      BlocBuilder<RecentMealBloc, RecentMealState>(
-                          bloc: _recentMealBloc,
-                          builder: (context, state) {
-                            if (state is RecentMealInitial) {
-                              _recentMealBloc.add(
-                                  const LoadRecentMealEvent(searchString: ""));
+                      Expanded(
+                        child: BlocBuilder<RecentMealBloc, RecentMealState>(
+                            bloc: _recentMealBloc,
+                            builder: (context, state) {
+                              if (state is RecentMealInitial ||
+                                  state is RecentMealLoadingState) {
+                                return const Center(
+                                  child: CircularProgressIndicator(),
+                                );
+                              } else if (state is RecentMealLoadedState) {
+                                return state.recentMeals.isNotEmpty
+                                    ? ListView.builder(
+                                        itemCount: state.recentMeals.length,
+                                        itemBuilder: (context, index) {
+                                          return MealItemCard(
+                                            day: _day,
+                                            mealEntity:
+                                                state.recentMeals[index],
+                                            addMealType: _mealType,
+                                            usesImperialUnits:
+                                                state.usesImperialUnits,
+                                          );
+                                        })
+                                    : const NoResultsWidget();
+                              } else if (state is RecentMealFailedState) {
+                                return ErrorDialog(
+                                  errorText:
+                                      S.of(context).noMealsRecentlyAddedLabel,
+                                  onRefreshPressed:
+                                      _onRecentMealsRefreshButtonPressed,
+                                );
+                              }
                               return const SizedBox();
-                            } else if (state is RecentMealLoadingState) {
-                              return const Padding(
-                                padding: EdgeInsets.only(top: 32),
-                                child: CircularProgressIndicator(),
-                              );
-                            } else if (state is RecentMealLoadedState) {
-                              return state.recentMeals.isNotEmpty
-                                  ? Flexible(
-                                      child: ListView.builder(
-                                          itemCount: state.recentMeals.length,
-                                          itemBuilder: (context, index) {
-                                            return MealItemCard(
-                                              day: _day,
-                                              mealEntity:
-                                                  state.recentMeals[index],
-                                              addMealType: _mealType,
-                                              usesImperialUnits:
-                                                  state.usesImperialUnits,
-                                            );
-                                          }))
-                                  : const NoResultsWidget();
-                            } else if (state is RecentMealFailedState) {
-                              return ErrorDialog(
-                                errorText:
-                                    S.of(context).noMealsRecentlyAddedLabel,
-                                onRefreshPressed:
-                                    _onRecentMealsRefreshButtonPressed,
-                              );
-                            }
-                            return const SizedBox();
-                          })
+                            }),
+                      )
                     ],
                   )
                 ]),
@@ -264,10 +269,13 @@ class _AddMealScreenState extends State<AddMealScreen>
     switch (_tabController.index) {
       case 0:
         _productsBloc.add(LoadProductsEvent(searchString: inputText));
+        break;
       case 1:
         _foodBloc.add(LoadFoodEvent(searchString: inputText));
+        break;
       case 2:
         _recentMealBloc.add(LoadRecentMealEvent(searchString: inputText));
+        break;
     }
   }
 

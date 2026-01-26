@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
@@ -165,10 +166,21 @@ class _ScannerScreenState extends State<ScannerScreen> {
     );
 
     if (source != null) {
-      final XFile? image = await picker.pickImage(source: source);
+      final XFile? image = await picker.pickImage(
+        source: source,
+        maxWidth: 800,
+        maxHeight: 800,
+        imageQuality: 85,
+      );
       if (image != null && mounted) {
-        _scannerBloc
-            .add(ScannerDetectFoodFromImageEvent(imagePath: image.path));
+        if (kIsWeb) {
+          final bytes = await image.readAsBytes();
+          _scannerBloc.add(ScannerDetectFoodFromBytesEvent(
+              bytes: bytes, imagePath: image.path));
+        } else {
+          _scannerBloc
+              .add(ScannerDetectFoodFromImageEvent(imagePath: image.path));
+        }
       }
     }
   }

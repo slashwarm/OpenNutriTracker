@@ -1,4 +1,5 @@
-import 'dart:io';
+import 'dart:io' show Platform;
+import 'package:flutter/foundation.dart';
 
 import 'package:equatable/equatable.dart';
 import 'package:opennutritracker/core/data/dbo/meal_dbo.dart';
@@ -42,6 +43,8 @@ class MealEntity extends Equatable {
 
   final MealNutrimentsEntity nutriments;
 
+  final Uint8List? imageBytes;
+
   bool get isLiquid => liquidUnits.contains(mealUnit);
 
   bool get isSolid => solidUnits.contains(mealUnit);
@@ -59,7 +62,8 @@ class MealEntity extends Equatable {
       required this.servingUnit,
       required this.servingSize,
       required this.nutriments,
-      required this.source});
+      required this.source,
+      this.imageBytes});
 
   factory MealEntity.empty() => MealEntity(
       code: IdGenerator.getUniqueID(),
@@ -87,15 +91,19 @@ class MealEntity extends Equatable {
       servingSize: mealDBO.servingSize,
       nutriments:
           MealNutrimentsEntity.fromMealNutrimentsDBO(mealDBO.nutriments),
-      source: MealSourceEntity.fromMealSourceDBO(mealDBO.source));
+      source: MealSourceEntity.fromMealSourceDBO(mealDBO.source),
+      imageBytes: mealDBO.imageBytes != null
+          ? Uint8List.fromList(mealDBO.imageBytes!)
+          : null);
 
   factory MealEntity.fromOFFProduct(OFFProductDTO offProduct) {
     return MealEntity(
         code: offProduct.code,
-        name: offProduct
-            .getLocaleName(SupportedLanguage.fromCode(Platform.localeName)),
+        name: offProduct.getLocaleName(
+            SupportedLanguage.fromCode(kIsWeb ? 'en' : Platform.localeName)),
         brands: offProduct.brands,
-        thumbnailImageUrl: offProduct.image_front_thumb_url,
+        thumbnailImageUrl:
+            offProduct.image_front_url ?? offProduct.image_front_thumb_url,
         mainImageUrl: offProduct.image_front_url,
         url: offProduct.url,
         mealQuantity: offProduct.product_quantity?.toString(),
@@ -114,7 +122,7 @@ class MealEntity extends Equatable {
     return MealEntity(
         code: fdcId,
         name: foodItem.getLocaleDescription(
-            SupportedLanguage.fromCode(Platform.localeName)),
+            SupportedLanguage.fromCode(kIsWeb ? 'en' : Platform.localeName)),
         brands: null,
         url: FDCConst.getFoodDetailUrlString(fdcId),
         mealQuantity: null,
@@ -128,7 +136,7 @@ class MealEntity extends Equatable {
   }
 
   factory MealEntity.fromFoodAnalysis(FoodAnalysis analysis,
-      {String? imagePath}) {
+      {String? imagePath, Uint8List? imageBytes}) {
     return MealEntity(
         code: IdGenerator.getUniqueID(),
         name: analysis.name,
@@ -150,7 +158,8 @@ class MealEntity extends Equatable {
           saturatedFat100: null,
           fiber100: null,
         ),
-        source: MealSourceEntity.gemini);
+        source: MealSourceEntity.gemini,
+        imageBytes: imageBytes);
   }
 
   /// Value returned from OFF can either be String, int or double.
