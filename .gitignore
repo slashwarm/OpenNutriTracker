@@ -57,3 +57,6 @@ result
 
 # FVM Version Cache
 .fvm/
+
+# Firebase
+.firebase/
