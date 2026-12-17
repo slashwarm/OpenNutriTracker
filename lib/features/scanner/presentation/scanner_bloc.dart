@@ -32,7 +32,7 @@ class ScannerBloc extends Bloc<ScannerEvent, ScannerState> {
             product: result, usesImperialUnits: config.usesImperialUnits));
       } catch (exception, stack) {
         _log.severe('Error loading product by barcode', exception, stack);
-        if (exception == ProductNotFoundException) {
+        if (exception is ProductNotFoundException) {
           emit(
               const ScannerFailedState(ScannerFailedStateType.productNotFound));
         } else {

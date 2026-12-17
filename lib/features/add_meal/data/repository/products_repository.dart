@@ -1,4 +1,4 @@
-import 'dart:io';
+import 'package:image_picker/image_picker.dart';
 import 'package:flutter/foundation.dart';
 
 import 'package:opennutritracker/features/add_meal/data/data_sources/fdc_data_source.dart';
@@ -40,7 +40,7 @@ class ProductsRepository {
     return MealEntity.fromOFFProduct(productResponse.product);
   }
 
-  Future<MealEntity> detectFoodFromImage(File imageFile) async {
+  Future<MealEntity> detectFoodFromXFile(XFile imageFile) async {
     final bytes = await imageFile.readAsBytes();
     return await detectFoodFromBytes(bytes, imagePath: imageFile.path);
   }

@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:logging/logging.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
+import 'package:simple_barcode_scanner/simple_barcode_scanner.dart';
 import 'package:opennutritracker/core/domain/entity/intake_type_entity.dart';
 import 'package:opennutritracker/core/presentation/widgets/error_dialog.dart';
 import 'package:opennutritracker/core/utils/locator.dart';
@@ -11,6 +12,7 @@ import 'package:opennutritracker/core/utils/navigation_options.dart';
 import 'package:opennutritracker/features/meal_detail/meal_detail_screen.dart';
 import 'package:opennutritracker/features/scanner/presentation/scanner_bloc.dart';
 import 'package:opennutritracker/generated/l10n.dart';
+import 'package:opennutritracker/core/utils/platform_checker.dart';
 
 class ScannerScreen extends StatefulWidget {
   const ScannerScreen({super.key});
@@ -19,7 +21,8 @@ class ScannerScreen extends StatefulWidget {
   State<ScannerScreen> createState() => _ScannerScreenState();
 }
 
-class _ScannerScreenState extends State<ScannerScreen> {
+class _ScannerScreenState extends State<ScannerScreen>
+    with WidgetsBindingObserver {
   final log = Logger('ScannerScreen');
 
   String? _scannedBarcode;
@@ -28,19 +31,61 @@ class _ScannerScreenState extends State<ScannerScreen> {
 
   late ScannerBloc _scannerBloc;
   bool _initialDetectionStarted = false;
+  bool _webScannerLaunched = false;
 
   late MobileScannerController _cameraController;
 
   @override
   void initState() {
-    _scannerBloc = locator<ScannerBloc>();
-    _cameraController = MobileScannerController();
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _scannerBloc = locator<ScannerBloc>();
+
+    if (isAndroidWeb()) {
+      // Logic for web scanner handled in didChangeDependencies
+    } else {
+      _cameraController = MobileScannerController(
+        detectionSpeed: DetectionSpeed.normal,
+        detectionTimeoutMs: 500,
+        formats: [
+          BarcodeFormat.ean13,
+          BarcodeFormat.ean8,
+          BarcodeFormat.upcA,
+          BarcodeFormat.upcE,
+          BarcodeFormat.code128,
+        ],
+        returnImage: false,
+        autoZoom: false,
+        facing: CameraFacing.back,
+      );
+    }
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (isAndroidWeb()) return;
+    if (!_cameraController.value.isInitialized) {
+      return;
+    }
+    switch (state) {
+      case AppLifecycleState.resumed:
+        _cameraController.start();
+        break;
+      case AppLifecycleState.inactive:
+      case AppLifecycleState.paused:
+      case AppLifecycleState.detached:
+      case AppLifecycleState.hidden:
+        _cameraController.stop();
+        break;
+    }
   }
 
   @override
   void dispose() {
-    _cameraController.dispose();
+    WidgetsBinding.instance.removeObserver(this);
+    if (!isAndroidWeb()) {
+      _cameraController.dispose();
+    }
     super.dispose();
   }
 
@@ -56,13 +101,31 @@ class _ScannerScreenState extends State<ScannerScreen> {
       _scannerBloc.add(
           ScannerDetectFoodFromImageEvent(imagePath: args.initialImagePath!));
     }
+
+    if (isAndroidWeb() &&
+        args.initialImagePath == null &&
+        !_webScannerLaunched) {
+      _webScannerLaunched = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        _launchWebScanner();
+      });
+    }
     super.didChangeDependencies();
   }
 
+  bool _isLoading = false;
+
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<ScannerBloc, ScannerState>(
+    return BlocConsumer<ScannerBloc, ScannerState>(
       bloc: _scannerBloc,
+      listener: (context, state) {
+        if (state is ScannerLoadingState) {
+          _isLoading = true;
+        } else if (state is ScannerLoadedState || state is ScannerFailedState) {
+          _isLoading = false;
+        }
+      },
       builder: (context, state) {
         if (state is ScannerInitial) {
           return _getScannerContent(context);
@@ -98,7 +161,16 @@ class _ScannerScreenState extends State<ScannerScreen> {
     );
   }
 
-  Scaffold _getScannerContent(BuildContext context) {
+  Widget _getScannerContent(BuildContext context) {
+    if (isAndroidWeb()) {
+      // Use SimpleBarcodeScanner for Android Web (PWA)
+      // Show black screen/loading while the scanner is launching/active
+      return const Scaffold(
+        backgroundColor: Colors.black,
+        body: Center(child: CircularProgressIndicator()),
+      );
+    }
+
     return Scaffold(
       appBar: AppBar(
         title: Text(S.of(context).scanProductLabel),
@@ -129,21 +201,81 @@ class _ScannerScreenState extends State<ScannerScreen> {
         ],
       ),
       body: MobileScanner(
-          controller: _cameraController,
-          onDetect: (capture) {
-            final List<Barcode> barcodes = capture.barcodes;
-            for (final barcode in barcodes) {
-              if (barcode.rawValue != null) {
-                final barcodeResult = barcode.rawValue;
-                if (barcodeResult != null) {
-                  _scannedBarcode = barcodeResult;
-                  log.fine('Barcode found: $barcodeResult');
-                  _scannerBloc
-                      .add(ScannerLoadProductEvent(barcode: barcodeResult));
-                }
+        controller: _cameraController,
+        fit: BoxFit.cover,
+        errorBuilder: (context, error) {
+          return Center(
+            child: Padding(
+              padding: const EdgeInsets.all(16.0),
+              child: Text(
+                '${S.of(context).errorFetchingProductData}: ${error.errorCode}',
+                textAlign: TextAlign.center,
+              ),
+            ),
+          );
+        },
+        overlayBuilder: (context, constraints) {
+          return Stack(
+            children: [
+              // Semi-transparent background with a hole
+              ColorFiltered(
+                colorFilter: ColorFilter.mode(
+                  Colors.black.withOpacity(0.5),
+                  BlendMode.srcOut,
+                ),
+                child: Stack(
+                  children: [
+                    Container(
+                      decoration: const BoxDecoration(
+                        color: Colors.black,
+                        backgroundBlendMode: BlendMode.dstOut,
+                      ),
+                    ),
+                    Align(
+                      alignment: Alignment.center,
+                      child: Container(
+                        width: 250,
+                        height: 250,
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              // White border for the scan window
+              Center(
+                child: Container(
+                  width: 250,
+                  height: 250,
+                  decoration: BoxDecoration(
+                    border: Border.all(color: Colors.white, width: 2),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                ),
+              ),
+            ],
+          );
+        },
+        onDetect: (capture) {
+          if (_isLoading) return;
+          final List<Barcode> barcodes = capture.barcodes;
+          for (final barcode in barcodes) {
+            if (barcode.rawValue != null) {
+              final barcodeResult = barcode.rawValue;
+              if (barcodeResult != null) {
+                final trimmedBarcode = barcodeResult.trim();
+                _scannedBarcode = trimmedBarcode;
+                log.fine('Barcode found: $trimmedBarcode');
+                _scannerBloc
+                    .add(ScannerLoadProductEvent(barcode: trimmedBarcode));
               }
             }
-          }),
+          }
+        },
+      ),
     );
   }
 
@@ -185,6 +317,20 @@ class _ScannerScreenState extends State<ScannerScreen> {
           _scannerBloc.add(ScannerDetectFoodFromBytesEvent(
               bytes: bytes, imagePath: image.path));
         } else {
+          // On native, try to scan the image for a barcode first
+          final BarcodeCapture? capture =
+              await _cameraController.analyzeImage(image.path);
+          if (capture != null && capture.barcodes.isNotEmpty) {
+            final barcode = capture.barcodes.first.rawValue;
+            if (barcode != null) {
+              log.fine('Barcode found in captured image: $barcode');
+              _scannedBarcode = barcode;
+              _scannerBloc.add(ScannerLoadProductEvent(barcode: barcode));
+              return;
+            }
+          }
+
+          // If no barcode found, fall back to Gemini detection
           _scannerBloc
               .add(ScannerDetectFoodFromImageEvent(imagePath: image.path));
         }
@@ -199,6 +345,35 @@ class _ScannerScreenState extends State<ScannerScreen> {
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(S.of(context).errorFetchingProductData)));
+    }
+  }
+
+  Future<void> _launchWebScanner() async {
+    if (!mounted) return;
+    var result = await SimpleBarcodeScanner.scanBarcode(
+      context,
+      barcodeAppBar: const BarcodeAppBar(
+        appBarTitle: 'Scan Barcode',
+        centerTitle: false,
+        enableBackButton: true,
+        backButtonIcon: Icon(Icons.arrow_back_ios),
+      ),
+      isShowFlashIcon: true,
+      delayMillis: 2000,
+      cameraFace: CameraFace.back,
+    );
+    if (result != null &&
+        result.isNotEmpty &&
+        result != '-1' &&
+        result != 'null') {
+      log.fine('Web Barcode found: $result');
+      _scannedBarcode = result;
+      _scannerBloc.add(ScannerLoadProductEvent(barcode: result));
+    } else {
+      // If cancelled or failed, return to previous screen
+      if (mounted) {
+        Navigator.of(context).pop();
+      }
     }
   }
 }

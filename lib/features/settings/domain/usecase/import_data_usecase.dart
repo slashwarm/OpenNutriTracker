@@ -1,5 +1,5 @@
 import 'dart:convert';
-import 'dart:io';
+import 'package:image_picker/image_picker.dart';
 
 import 'package:archive/archive.dart';
 import 'package:file_picker/file_picker.dart';
@@ -45,7 +45,7 @@ class ImportDataUsecase {
       if (result.files.single.path == null) {
         throw Exception('File path is null');
       }
-      final file = File(result.files.single.path!);
+      final file = XFile(result.files.single.path!);
       zipBytes = await file.readAsBytes();
     }
     final archive = await compute(

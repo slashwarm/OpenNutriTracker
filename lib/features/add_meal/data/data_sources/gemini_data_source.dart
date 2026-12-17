@@ -1,5 +1,5 @@
 import 'dart:convert';
-import 'dart:io';
+import 'package:image_picker/image_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:logging/logging.dart';
 import 'package:google_generative_ai/google_generative_ai.dart';
@@ -26,11 +26,12 @@ class GeminiDataSource {
     );
   }
 
-  Future<FoodAnalysis?> detectFoodAndNutrients(File imageFile) async {
-    if (!imageFile.existsSync()) {
-      _log.severe('Image file not found: ${imageFile.path}');
-      return null;
-    }
+  Future<FoodAnalysis?> detectFoodAndNutrients(XFile imageFile) async {
+    // Skip existsSync check for XFile as it's not supported synchronously
+    // if (!imageFile.existsSync()) {
+    //   _log.severe('Image file not found: ${imageFile.path}');
+    //   return null;
+    // }
 
     try {
       final imageBytes = await imageFile.readAsBytes();

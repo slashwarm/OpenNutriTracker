@@ -1,4 +1,3 @@
-import 'dart:io' show Platform;
 import 'package:flutter/foundation.dart';
 
 import 'package:equatable/equatable.dart';
@@ -99,8 +98,8 @@ class MealEntity extends Equatable {
   factory MealEntity.fromOFFProduct(OFFProductDTO offProduct) {
     return MealEntity(
         code: offProduct.code,
-        name: offProduct.getLocaleName(
-            SupportedLanguage.fromCode(kIsWeb ? 'en' : Platform.localeName)),
+        name: offProduct.getLocaleName(SupportedLanguage.fromCode(
+            kIsWeb ? 'en' : 'en')), // TODO: Improve locale detection
         brands: offProduct.brands,
         thumbnailImageUrl:
             offProduct.image_front_url ?? offProduct.image_front_thumb_url,
@@ -121,8 +120,8 @@ class MealEntity extends Equatable {
 
     return MealEntity(
         code: fdcId,
-        name: foodItem.getLocaleDescription(
-            SupportedLanguage.fromCode(kIsWeb ? 'en' : Platform.localeName)),
+        name: foodItem.getLocaleDescription(SupportedLanguage.fromCode(
+            kIsWeb ? 'en' : 'en')), // TODO: Improve locale detection
         brands: null,
         url: FDCConst.getFoodDetailUrlString(fdcId),
         mealQuantity: null,

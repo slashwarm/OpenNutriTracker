@@ -1,6 +1,5 @@
-import 'dart:io';
-import 'package:flutter/foundation.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:flutter/foundation.dart';
 
 import 'package:opennutritracker/features/add_meal/data/repository/products_repository.dart';
 import 'package:opennutritracker/features/add_meal/domain/entity/meal_entity.dart';
@@ -18,8 +17,8 @@ class DetectFoodByImageUseCase {
       final bytes = await xFile.readAsBytes();
       return await detectFoodByBytes(bytes, imagePath: imagePath);
     }
-    final imageFile = File(imagePath);
-    return await _productsRepository.detectFoodFromImage(imageFile);
+    final imageFile = XFile(imagePath);
+    return await _productsRepository.detectFoodFromXFile(imageFile);
   }
 
   Future<MealEntity> detectFoodByBytes(Uint8List bytes,

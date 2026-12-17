@@ -1,4 +1,3 @@
-import 'dart:io' show Platform;
 import 'package:flutter/foundation.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
@@ -19,12 +18,13 @@ class AppConst {
     if (kIsWeb) {
       return "Web";
     }
-    if (Platform.isAndroid) {
-      return platformNameAndroid;
-    } else if (Platform.isIOS) {
-      return platformNameIOS;
-    } else {
-      return "";
+    switch (defaultTargetPlatform) {
+      case TargetPlatform.android:
+        return platformNameAndroid;
+      case TargetPlatform.iOS:
+        return platformNameIOS;
+      default:
+        return "";
     }
   }
 
